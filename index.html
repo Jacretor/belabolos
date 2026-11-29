@@ -17,7 +17,7 @@
         -> tailwind.config (logo abaixo, no <head>)
 
   COMO FUNCIONA O PEDIDO:
-     Cliente escolhe produto -> tamanho (e opcionalmente sabor / papel de açúcar)
+     Cliente escolhe produto -> tamanho (e opcionalmente sabor / recheio / papel de açúcar)
      -> "Carrinho" ou "Comprar Já" -> escolhe data/hora de LEVANTAMENTO
      -> o site abre o WhatsApp da Bela Bolos com o pedido já escrito.
      (Não há entregas ao domicílio: só levantamento. Encomendas com 4 dias de antecedência,
@@ -32,14 +32,14 @@
     <!-- Permitimos zoom com os dedos (acessibilidade) -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bela Bolos | Cake Designer & Confeitaria Artesanal</title>
-    <meta name="description" content="Bela Bolos – Cake Designer em Belo Horizonte. Bolos personalizados, biscoitos artesanais e doces. Veja a tabela de preços e encomende pelo WhatsApp: +258 85 070 1104.">
+    <meta name="description" content="Bela Bolos – Cake Designer na Av. Eduardo Mondlane condomínio 127 em frente ao infantário 1 de Maio, Cidade de Maputo. Bolos molhados, biscoitos artesanais e doces. Veja a tabela de preços e encomende pelo WhatsApp: +258 85 070 1104.">
     <meta name="theme-color" content="#D91B5C">
     <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
 
     <!-- Pré-visualização quando o link é partilhado (WhatsApp/Facebook).
          Nota: para algumas redes funcionar, troque por o endereço completo do site, ex: https://seusite.com/img/folheto.jpeg -->
     <meta property="og:title" content="Bela Bolos | Cake Designer">
-    <meta property="og:description" content="Doçura que Encanta! Bolos personalizados e biscoitos artesanais. Encomende pelo WhatsApp.">
+    <meta property="og:description" content="Doçura que Encanta! Bolos molhados e biscoitos artesanais. Encomende pelo WhatsApp.">
     <meta property="og:image" content="img/folheto.jpeg">
     <meta property="og:type" content="website">
 
@@ -53,8 +53,8 @@
       "image": "img/folheto.jpeg",
       "address": {
         "@type": "PostalAddress",
-        "streetAddress": "Rua Anabela Cossa, casa nº 148",
-        "addressLocality": "Belo Horizonte",
+        "streetAddress": "Av. Eduardo Mondlane condomínio 127 em frente ao infantário 1 de Maio",
+        "addressLocality": "Cidade de Maputo",
         "addressCountry": "MZ"
       },
       "sameAs": ["https://instagram.com/bela.bolos"]
@@ -169,7 +169,7 @@
                     <h1 class="text-3xl sm:text-4xl lg:text-6xl font-light tracking-tight text-gray-900 leading-tight">Bela Bolos <span class="font-extrabold text-belabolos">Cake Designer</span></h1>
                     <p class="text-gray-600 text-sm sm:text-base lg:text-lg font-normal italic">"Cada mordida, um momento especial! 🎂✨"</p>
                     <p class="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto md:mx-0">
-                        Bolos personalizados para todas as ocasiões, biscoitos artesanais feitos à mão com ingredientes selecionados, e muito amor em cada detalhe 🇲🇿.
+                        Bolos molhados e tradicionais para todas as ocasiões, biscoitos artesanais feitos à mão com ingredientes selecionados, e muito amor em cada detalhe 🇲🇿.
                     </p>
                     <!-- Morada (preenchida automaticamente a partir do CONFIG) -->
                     <p class="text-gray-500 text-xs flex items-center gap-2 justify-center md:justify-start">
@@ -213,8 +213,8 @@
             </div>
             <div class="space-y-1">
                 <i class="fa-solid fa-wand-magic-sparkles text-belabolos text-lg sm:text-xl"></i>
-                <h3 class="font-bold text-gray-900 text-sm">Bolos personalizados</h3>
-                <p class="text-xs text-gray-500">Temas, nomes e decoração à sua medida (Cake Design).</p>
+                <h3 class="font-bold text-gray-900 text-sm">Bolos molhados & artesanais</h3>
+                <p class="text-xs text-gray-500">Receitas da casa, massas húmidas e sabores variados (Cake Design).</p>
             </div>
         </div>
     </section>
@@ -244,7 +244,7 @@
 
         <!-- Grelha de produtos (criada pelo script: renderizarProdutos) -->
         <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="lista-produtos"></div>
-        <p class="text-center text-[11px] text-gray-400 italic mt-8">As fotos mostram exemplos do nosso trabalho; a decoração, as cores e o tema são personalizados ao seu gosto. Fotos marcadas como "ilustrativa" são apenas um exemplo de acabamento.</p>
+        <p class="text-center text-[11px] text-gray-400 italic mt-8">As fotos mostram exemplos do nosso trabalho com bolos tradicionais e molhados. Fotos marcadas como "ilustrativa" são apenas um exemplo de acabamento.</p>
     </section>
 
     <!-- =====================================================================
@@ -294,6 +294,7 @@
             <!-- Notas importantes (iguais à tabela oficial) -->
             <div class="mt-6 bg-belabolos-cream border border-belabolos-border rounded-2xl p-4 sm:p-5 text-xs text-gray-600 space-y-1.5">
                 <p class="font-bold text-belabolos uppercase tracking-wider text-[11px]"><i class="fa-solid fa-circle-info mr-1"></i> Nota bem</p>
+                <p>• Bolos de buraco: apenas tamanhos Médio (<strong>1.000 MT</strong>) e Grande (<strong>1.500 MT</strong>); com recheio acresce <strong>300 MT</strong> em cada tamanho.</p>
                 <p>• Bolos com folha de papel de açúcar têm um acréscimo de <strong id="nota-papel"></strong>.</p>
                 <p>• Bolos altos (cilindro): o preço varia em função do modelo e do tamanho — peça orçamento.</p>
                 <p>• Veja abaixo, em <a href="#regras" class="text-belabolos font-semibold underline">Como Encomendar</a>, as regras de antecedência, sinal e levantamento.</p>
@@ -388,7 +389,7 @@
                             <span id="resEstimativa" class="text-belabolos font-bold text-sm sm:text-base mt-1 block">0 MT</span>
                         </div>
                     </div>
-                    <p class="text-[11px] text-gray-400 italic">Estimativa com um bolo clássico + biscoitos sortidos. Sabores especiais, decoração e papel de açúcar podem alterar o valor — confirmamos tudo por WhatsApp.</p>
+                    <p class="text-[11px] text-gray-400 italic">Estimativa com um bolo clássico + biscoitos sortidos. Sabores especiais, acabamento e papel de açúcar podem alterar o valor — confirmamos tudo por WhatsApp.</p>
 
                     <button onclick="enviarCalculoWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full shadow-leve transition flex items-center justify-center gap-2 text-xs uppercase tracking-wide">
                         <i class="fa-brands fa-whatsapp text-base"></i> Pedir Orçamento Deste Cálculo
@@ -527,8 +528,8 @@
                     <p class="text-[10px] text-gray-400 leading-snug" data-aviso-levantamento></p>
 
                     <div>
-                        <label for="diretoObs" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Observações (tema, mensagem no bolo, sabor...)</label>
-                        <textarea id="diretoObs" rows="2" placeholder="Ex: Tema Stitch, escrever 'Parabéns Ana'" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40"></textarea>
+                        <label for="diretoObs" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Observações (mensagem no bolo, sabor, recheio...)</label>
+                        <textarea id="diretoObs" rows="2" placeholder="Ex: Escrever 'Parabéns Ana', sabor chocolate" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40"></textarea>
                     </div>
                 </div>
 
@@ -551,7 +552,7 @@
     </div>
 
     <!-- =====================================================================
-         MODAL: ESCOLHA DE OPÇÕES (tamanho, sabor, papel de açúcar)
+         MODAL: ESCOLHA DE OPÇÕES (tamanho, sabor, recheio, papel de açúcar)
          ===================================================================== -->
     <div id="modalOpcoes" role="dialog" aria-modal="true" aria-label="Escolher opção" onclick="if(event.target===this) fecharModalOpcoes()" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-xl transform transition-all flex flex-col max-h-[90vh]">
@@ -570,11 +571,20 @@
                     <select id="selectSabor" onchange="selecionarSaborTemp(this.value)" class="w-full p-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-belabolos bg-belabolos-cream/50"></select>
                 </div>
 
-                <!-- Papel de açúcar (só nos bolos) -->
+                <!-- Recheio extra (só nos bolos de buraco) -->
+                <label id="blocoRecheio" class="hidden flex items-start gap-3 p-3.5 border border-dashed border-belabolos-border rounded-2xl cursor-pointer bg-belabolos-cream/50">
+                    <input type="checkbox" id="checkRecheio" onchange="alternarRecheio(this.checked)" class="accent-belabolos mt-0.5">
+                    <span class="text-xs text-gray-700">
+                        <strong>Com recheio</strong>
+                        <span class="block text-belabolos font-bold" id="textoPrecoRecheio"></span>
+                    </span>
+                </label>
+
+                <!-- Papel de açúcar (só nos bolos com papelAcucar) -->
                 <label id="blocoPapel" class="hidden flex items-start gap-3 p-3.5 border border-dashed border-belabolos-border rounded-2xl cursor-pointer bg-belabolos-cream/50">
                     <input type="checkbox" id="checkPapel" onchange="alternarPapelAcucar(this.checked)" class="accent-belabolos mt-0.5">
                     <span class="text-xs text-gray-700">
-                        <strong>Folha de papel de açúcar</strong> (imagem/tema impresso no bolo)
+                        <strong>Folha de papel de açúcar</strong> (imagem impressa no bolo)
                         <span class="block text-belabolos font-bold" id="textoPrecoPapel"></span>
                     </span>
                 </label>
@@ -636,8 +646,8 @@
                     </div>
                     <p class="text-[10px] text-gray-400 leading-snug" data-aviso-levantamento></p>
                     <div>
-                        <label for="obsPedido" class="block text-[10px] font-semibold text-gray-400 uppercase">Observações (tema, mensagem no bolo...)</label>
-                        <textarea id="obsPedido" rows="2" placeholder="Ex: Tema Stitch, escrever 'Parabéns Ana'" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50"></textarea>
+                        <label for="obsPedido" class="block text-[10px] font-semibold text-gray-400 uppercase">Observações (mensagem no bolo, sabor, recheio...)</label>
+                        <textarea id="obsPedido" rows="2" placeholder="Ex: Escrever 'Parabéns Ana'" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50"></textarea>
                     </div>
                 </div>
 
@@ -728,7 +738,7 @@
 
             <div class="space-y-2 text-xs">
                 <h4 class="font-bold uppercase text-gray-900 tracking-wider mb-2">Encomendas & Levantamento</h4>
-                <p class="text-gray-500">Bolos Personalizados, Biscoitos Artesanais e Doces</p>
+                <p class="text-gray-500">Bolos Molhados & Tradicionais, Biscoitos Artesanais e Doces</p>
                 <p class="font-semibold text-gray-800">Segunda a Sábado, até às <span data-cfg="horaLimiteLevantamento"></span></p>
                 <p class="text-gray-500">Domingos: não aceitamos encomendas; levantamentos só até às <span data-cfg="horaLimiteDomingo"></span>, mediante acordo.</p>
             </div>
@@ -764,7 +774,7 @@
             bancoTitulares: "Belquice Mussa e Antonio Mussa",
 
             // Morada para levantamento (não há entregas)
-            morada: "Rua Anabela Cossa, casa nº 148, Belo Horizonte",
+            morada: "Av. Eduardo Mondlane condomínio 127 em frente ao infantário 1 de Maio, Cidade de Maputo",
 
             // Instagram (sem o @)
             instagramUser: "bela.bolos",
@@ -774,6 +784,7 @@
             diasCancelamento: 3,          // cancelamentos só com 3 dias de antecedência
             sinalPercentual: 50,          // pagamento adiantado de 50%
             precoPapelAcucar: 500,        // acréscimo para bolos com folha de papel de açúcar (MT)
+            precoRecheioBuraco: 300,      // acréscimo para bolo de buraco com recheio (MT)
             horaLimiteLevantamento: "18:00",   // Segunda a Sábado
             horaLimiteDomingo: "11:00"         // Domingo (só levantamento, mediante acordo)
         };
@@ -806,9 +817,9 @@
             return lista;
         }
         // Produto do tipo bolo (aceita papel de açúcar)
-        function bolo(p) { return Object.assign({ papelAcucar: true, opcoes: [], imagens: [] }, p); }
+        function bolo(p) { return Object.assign({ papelAcucar: true, recheioBuraco: false, opcoes: [], imagens: [] }, p); }
         // Produto do tipo biscoito/doce (não aceita papel de açúcar)
-        function doce(p)  { return Object.assign({ papelAcucar: false, opcoes: [], imagens: [] }, p); }
+        function doce(p)  { return Object.assign({ papelAcucar: false, recheioBuraco: false, opcoes: [], imagens: [] }, p); }
 
         const produtosBelaBolos = [
 
@@ -817,7 +828,7 @@
                 id: 1, categoria: "classicos",
                 nome: "Bolo de Maracujá, Caramelo, Formigueiro, Mármore ou Laranja",
                 descricao: "Os sabores clássicos da casa, fofos e caseiros. Clique em opções para escolher o tamanho e o sabor.",
-                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
+                imagens: ["img/bolos/2.jpeg", "img/bolos/6.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
                 sabores: ["Maracujá", "Caramelo", "Formigueiro", "Mármore", "Laranja"],
                 opcoes: tam(2000, 3000, 3800)
             }),
@@ -825,28 +836,28 @@
                 id: 2, categoria: "classicos",
                 nome: "Bolo de Tabuleiro Baixo com Cobertura",
                 descricao: "Bolo de tabuleiro com cobertura, ideal para partilhar. Clique em opções para ver detalhes.",
-                imagens: ["img/bolos/4.jpeg", "img/bolos/2.jpeg"], ilustrativa: true,
+                imagens: ["img/bolos/4.jpeg", "img/bolos/1.jpeg"], ilustrativa: true,
                 opcoes: [{ nome: "Tamanho único", preco: 2000 }]
             }),
             bolo({
                 id: 3, categoria: "classicos",
                 nome: "Bolo de Chocolate",
-                descricao: "Para os amantes de chocolate: massa húmida e recheio cremoso. Clique em opções para escolher o tamanho.",
-                imagens: ["img/bolos/19.jpeg", "img/bolos/8.jpeg"],
+                descricao: "Para os amantes de chocolate: massa húmida e molhada com cobertura cremosa. Clique em opções para escolher o tamanho.",
+                imagens: ["img/bolos/8.jpeg", "img/bolos/4.jpeg"],
                 opcoes: tam(2500, 3500, 4200)
             }),
             bolo({
                 id: 4, categoria: "classicos",
                 nome: "Bolo de 2 Massas Diferentes (sem Massa Folhada)",
                 descricao: "Duas massas à escolha no mesmo bolo. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg"], ilustrativa: true,
+                imagens: ["img/bolos/2.jpeg", "img/bolos/6.jpeg"], ilustrativa: true,
                 opcoes: tam(2500, 3800, 4200)
             }),
             bolo({
                 id: 5, categoria: "classicos",
                 nome: "Bolo de Frutas de Tabuleiro Baixo",
                 descricao: "Tabuleiro decorado com frutas e chantilly. Clique em opções para encomendar.",
-                imagens: ["img/bolos/12.jpeg", "img/bolos/9.jpeg"],
+                imagens: ["img/bolos/9.jpeg", "img/bolos/12.jpeg"],
                 opcoes: [{ nome: "Tamanho único", preco: 4500 }]
             }),
 
@@ -855,28 +866,28 @@
                 id: 6, categoria: "massa_folhada",
                 nome: "Bolo com Massa Folhada",
                 descricao: "Camadas crocantes de massa folhada com recheio e cobertura. Clique em opções para escolher o tamanho.",
-                imagens: ["img/bolos/1.jpeg", "img/bolos/7.jpeg"],
+                imagens: ["img/bolos/1.jpeg", "img/bolos/4.jpeg"],
                 opcoes: tam(2500, 3500, 4500)
             }),
             bolo({
                 id: 7, categoria: "massa_folhada",
                 nome: "Bolo de 2 Massas Diferentes com Massa Folhada",
                 descricao: "Duas massas à escolha com o toque crocante da massa folhada. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/7.jpeg", "img/bolos/1.jpeg"], ilustrativa: true,
+                imagens: ["img/bolos/4.jpeg", "img/bolos/1.jpeg"], ilustrativa: true,
                 opcoes: tam(2800, 3800, 4800)
             }),
             bolo({
                 id: 8, categoria: "massa_folhada",
                 nome: "Bolo de Chocolate com Massa Folhada",
-                descricao: "Chocolate intenso combinado com massa folhada crocante. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/19.jpeg", "img/bolos/7.jpeg"], ilustrativa: true,
+                descricao: "Chocolate molhado combinado com massa folhada crocante. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/8.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
                 opcoes: tam(2800, 3800, 4800)
             }),
             bolo({
                 id: 9, categoria: "massa_folhada",
                 nome: "Bolo de Mil Folhas",
                 descricao: "O clássico mil folhas: camadas finas e crocantes com creme. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/1.jpeg", "img/bolos/7.jpeg"], ilustrativa: true,
+                imagens: ["img/bolos/1.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
                 opcoes: tam(2800, 3800, 4500)
             }),
 
@@ -884,14 +895,14 @@
             bolo({
                 id: 10, categoria: "gelados",
                 nome: "Bolo Gelado sem Palitos de Champanhe",
-                descricao: "Fresco e cremoso, com cobertura de fruta e gelatina. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/6.jpeg", "img/bolos/18.jpeg"], ilustrativa: true,
+                descricao: "Fresco, molhado e cremoso, com cobertura de fruta e gelatina. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/6.jpeg", "img/bolos/12.jpeg"], ilustrativa: true,
                 opcoes: tam(2800, 3800, 4500)
             }),
             bolo({
                 id: 11, categoria: "gelados",
                 nome: "Bolo Gelado com Palitos de Champanhe",
-                descricao: "Rodeado de palitos de champanhe, com frutas e laço decorativo. Clique em opções para ver os tamanhos.",
+                descricao: "Rodeado de palitos de champanhe, com frutas e acabamento da casa. Clique em opções para ver os tamanhos.",
                 imagens: ["img/bolos/9.jpeg", "img/bolos/6.jpeg"],
                 opcoes: tam(3000, 4000, 5200)
             }),
@@ -900,47 +911,48 @@
             bolo({
                 id: 12, categoria: "especiais",
                 nome: "Bolo de Kit Kat (Chocolate)",
-                descricao: "Coberto com chocolate e rodeado de barras Kit Kat. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/8.jpeg", "img/bolos/19.jpeg"],
+                descricao: "Coberto com chocolate molhado e rodeado de barras Kit Kat. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/8.jpeg", "img/bolos/2.jpeg"],
                 opcoes: tam(4000, 5200, 6000)
             }),
             bolo({
                 id: 13, categoria: "especiais",
                 nome: "Bolo Red Velvet",
-                descricao: "A clássica massa vermelha aveludada com creme suave. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg"], ilustrativa: true,
+                descricao: "A clássica massa vermelha aveludada e húmida com creme suave. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/2.jpeg", "img/bolos/6.jpeg"], ilustrativa: true,
                 opcoes: tam(2800, 3800, 4800)
             }),
             bolo({
                 id: 14, categoria: "especiais",
                 nome: "Bolo Brigadeiro",
-                descricao: "Massa fofa com recheio e cobertura de brigadeiro. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/19.jpeg", "img/bolos/8.jpeg"], ilustrativa: true,
+                descricao: "Massa molhada e fofa com cobertura de brigadeiro. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/8.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
                 opcoes: tam(2000, 2800, 3800)
             }),
 
-            /* ---------------- BOLOS DE BURACO ---------------- */
+            /* ---------------- BOLOS DE BURACO (caminhos manuais intactos; apenas Médio 1000 e Grande 1500; +300 com recheio) ---------------- */
             bolo({
                 id: 15, categoria: "buraco",
-                nome: "Bolo Simples de Buraco (sem Cobertura)",
-                descricao: "Bolo caseiro em forma de coroa, perfeito para o chá da tarde. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/13.jpeg", "img/bolos/16.jpeg"],
-                opcoes: tam(800, 1200, 1500)
+                nome: "Bolo Simples de Buraco",
+                descricao: "Bolo caseiro em forma de coroa, perfeito para o chá da tarde. Médio 1.000 MT e Grande 1.500 MT; com recheio +300 MT.",
+                imagens: ["img/bolos/BolosBucaro/1.jpeg", "img/bolos/BolosBucaro/2.jpeg","img/bolos/BolosBucaro/3.jpeg","img/bolos/BolosBucaro/4.jpeg"],
+                recheioBuraco: true,
+                opcoes: tam(null, 1000, 1500)
             }),
             bolo({
                 id: 16, categoria: "buraco",
-                nome: "Bolo Simples de Buraco (com Cobertura)",
-                descricao: "O mesmo bolo caseiro com uma deliciosa cobertura. Clique em opções para ver os tamanhos.",
-                imagens: ["img/bolos/11.jpeg", "img/bolos/15.jpeg"],
-                opcoes: tam(1000, 1400, 1700)
+                nome: "Bolo Simples de Buraco (com Recheio)",
+                descricao: "Bolo caseiro em forma de coroa com recheio. Médio 1.300 MT e Grande 1.800 MT.",
+                imagens: ["img/bolos/BolosBucaro/4.jpeg", "img/bolos/BolosBucaro/3.jpeg","img/bolos/BolosBucaro/2.jpeg","img/bolos/BolosBucaro/1.jpeg"],
+                opcoes: tam(null, 1300, 1800)
             }),
 
             /* ---------------- BOLOS ALTOS (sob consulta) ---------------- */
             bolo({
                 id: 17, categoria: "altos",
                 nome: "Bolos Altos (Cilindro)",
-                descricao: "Bolos altos decorados para casamentos, bodas e grandes celebrações. O preço varia consoante o modelo e o tamanho.",
-                imagens: ["img/bolos/5.jpeg", "img/bolos/10.jpeg", "img/bolos/14.jpeg", "img/bolos/17.jpeg"],
+                descricao: "Bolos altos para casamentos, bodas e grandes celebrações. O preço varia consoante o modelo e o tamanho.",
+                imagens: ["img/bolos/5.jpeg", "img/bolos/10.jpeg", "img/bolos/14.jpeg"],
                 sobConsulta: true
             }),
 
@@ -963,7 +975,7 @@
             }),
             doce({
                 id: 20, categoria: "biscoitos",
-                nome: "Biscoitos de Buraco",
+                nome: "Biscoitos",
                 descricao: "Começam de 1.000 MT no tamanho médio, os grandes são 1.500 MT e com cobertura são mais 300 MT.",
                 imagens: ["img/docinho/6.jpeg", "img/docinho/7.jpeg"],
                 opcoes: [
@@ -976,7 +988,7 @@
             doce({
                 id: 21, categoria: "biscoitos",
                 nome: "Docinhos de Festa (Brigadeiros e Bombons)",
-                descricao: "Docinhos finos para mesa de festa, em caixas decoradas. Peça orçamento com a quantidade e os sabores.",
+                descricao: "Docinhos finos para mesa de festa, em caixas da casa. Peça orçamento com a quantidade e os sabores.",
                 imagens: ["img/docinho/1.jpeg", "img/docinho/2.jpeg"],
                 sobConsulta: true
             })
@@ -984,18 +996,38 @@
 
         /* ===================================================================
            4) GALERIA (fotos que aparecem na secção "Galeria de Trabalhos")
-           Nota: a foto bolos/3.jpeg (captura de ecrã do Pinterest) NÃO é usada.
+           - Fotos de 1 a 6 em destaque no início
+           - Restantes fotos (8 a 14, 16 a 19, e docinhos) em ordem aleatória
+           - Nota: a foto bolos/3.jpeg (captura de ecrã do Pinterest) NÃO é usada.
            =================================================================== */
-        const FOTOS_BOLOS  = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
-        const FOTOS_DOCES  = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
+        function baralharArray(arr) {
+            const copia = arr.slice();
+            for (let i = copia.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [copia[i], copia[j]] = [copia[j], copia[i]];
+            }
+            return copia;
+        }
 
-        // Mistura bolos e doces alternadamente para a galeria ficar variada
+        const FOTOS_BOLOS_DESTAQUE  = [1, 2, 3, 4, 5, 6];
+        const FOTOS_BOLOS_ALEATORIO = baralharArray([8, 9, 10, 11, 12, 13, 14, 16, 17, 18, 19]);
+        const FOTOS_DOCES_ALEATORIO = baralharArray([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]);
+
         const GALERIA = (function () {
             const lista = [];
-            const max = Math.max(FOTOS_BOLOS.length, FOTOS_DOCES.length);
+            // Primeiro: fotos 1 a 6 em destaque
+            FOTOS_BOLOS_DESTAQUE.forEach(num => {
+                lista.push({ src: `img/bolos/${num}.jpeg`, tipo: "bolos", alt: "Bolo Bela Bolos" });
+            });
+            // Depois: restantes bolos e docinhos de forma aleatória
+            const max = Math.max(FOTOS_BOLOS_ALEATORIO.length, FOTOS_DOCES_ALEATORIO.length);
             for (let i = 0; i < max; i++) {
-                if (FOTOS_BOLOS[i] !== undefined) lista.push({ src: `img/bolos/${FOTOS_BOLOS[i]}.jpeg`,  tipo: "bolos", alt: "Bolo Bela Bolos" });
-                if (FOTOS_DOCES[i] !== undefined) lista.push({ src: `img/docinho/${FOTOS_DOCES[i]}.jpeg`, tipo: "doces", alt: "Biscoitos e doces Bela Bolos" });
+                if (FOTOS_BOLOS_ALEATORIO[i] !== undefined) {
+                    lista.push({ src: `img/bolos/${FOTOS_BOLOS_ALEATORIO[i]}.jpeg`, tipo: "bolos", alt: "Bolo Bela Bolos" });
+                }
+                if (FOTOS_DOCES_ALEATORIO[i] !== undefined) {
+                    lista.push({ src: `img/docinho/${FOTOS_DOCES_ALEATORIO[i]}.jpeg`, tipo: "doces", alt: "Biscoitos e doces Bela Bolos" });
+                }
             }
             return lista;
         })();
@@ -1030,6 +1062,7 @@
         let opcaoSelecionadaTemp = null;     // tamanho escolhido no modal
         let saborSelecionadoTemp = "";       // sabor escolhido no modal
         let papelSelecionadoTemp = false;    // papel de açúcar marcado?
+        let recheioSelecionadoTemp = false;  // recheio marcado (bolo de buraco)?
         let produtoPedidoDiretoTemp = null;  // produto do modal de pedido direto
         let timerSlideshow = null;           // temporizador das fotos automáticas
         let ultimoCalculoEvento = null;      // resultado da calculadora
@@ -1496,7 +1529,7 @@
         }
 
         /* ===================================================================
-           15) MODAL DE OPÇÕES (tamanho, sabor, papel de açúcar)
+           15) MODAL DE OPÇÕES (tamanho, sabor, recheio, papel de açúcar)
            =================================================================== */
         function cliqueBotaoProduto(idProduto) {
             const produto = produtosBelaBolos.find(p => p.id === idProduto);
@@ -1518,6 +1551,7 @@
             produtoSelecionadoTemp = produto;
             saborSelecionadoTemp = produto.sabores && produto.sabores.length ? produto.sabores[0] : "";
             papelSelecionadoTemp = false;
+            recheioSelecionadoTemp = false;
 
             const modal = document.getElementById('modalOpcoes');
             const titulo = document.getElementById('modalOpcoesTitulo');
@@ -1551,6 +1585,12 @@
                 blocoSabor.classList.add('hidden');
             }
 
+            const blocoRecheio = document.getElementById('blocoRecheio');
+            document.getElementById('checkRecheio').checked = false;
+            document.getElementById('textoPrecoRecheio').textContent = `+ ${formatarMT(CONFIG.precoRecheioBuraco)}`;
+            blocoRecheio.classList.toggle('hidden', !produto.recheioBuraco);
+            blocoRecheio.classList.toggle('flex', !!produto.recheioBuraco);
+
             const blocoPapel = document.getElementById('blocoPapel');
             document.getElementById('checkPapel').checked = false;
             document.getElementById('textoPrecoPapel').textContent = `+ ${formatarMT(CONFIG.precoPapelAcucar)}`;
@@ -1571,6 +1611,11 @@
 
         function selecionarSaborTemp(sabor) { saborSelecionadoTemp = sabor; }
 
+        function alternarRecheio(marcado) {
+            recheioSelecionadoTemp = marcado;
+            atualizarPrecoModalOpcoes();
+        }
+
         function alternarPapelAcucar(marcado) {
             papelSelecionadoTemp = marcado;
             atualizarPrecoModalOpcoes();
@@ -1580,8 +1625,11 @@
             if (!produtoSelecionadoTemp || !opcaoSelecionadaTemp) return null;
             const partes = [opcaoSelecionadaTemp.nome];
             if (saborSelecionadoTemp) partes.push(saborSelecionadoTemp);
+            if (recheioSelecionadoTemp) partes.push("Com recheio");
             if (papelSelecionadoTemp) partes.push("Papel de açúcar");
-            const preco = opcaoSelecionadaTemp.preco + (papelSelecionadoTemp ? CONFIG.precoPapelAcucar : 0);
+            const extraRecheio = recheioSelecionadoTemp ? CONFIG.precoRecheioBuraco : 0;
+            const extraPapel = papelSelecionadoTemp ? CONFIG.precoPapelAcucar : 0;
+            const preco = opcaoSelecionadaTemp.preco + extraRecheio + extraPapel;
             return { produto: produtoSelecionadoTemp, detalhes: partes.join(' · '), preco };
         }
 
@@ -1596,6 +1644,7 @@
             opcaoSelecionadaTemp = null;
             saborSelecionadoTemp = "";
             papelSelecionadoTemp = false;
+            recheioSelecionadoTemp = false;
             atualizarBloqueioScroll();
         }
 
@@ -1846,3 +1895,4 @@
     </script>
 </body>
 </html>
+```[cite: 7, 8]
