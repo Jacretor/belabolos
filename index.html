@@ -122,15 +122,18 @@
     <!-- =====================================================================
          BARRA DE NAVEGAÇÃO (topo, fica fixa ao descer a página)
          ===================================================================== -->
-    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-belabolos-border/40">
-        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-18 sm:h-20 items-center gap-2">
+    <header class="bg-white/95 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-belabolos-border/60">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between min-h-[72px] sm:h-20 py-2 items-center gap-3">
                 <!-- Logo + nome -->
-                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
-                    <img src="img/logo.jpeg" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Logo Bela Bolos" class="h-10 w-10 sm:h-12 sm:w-12 object-cover rounded-full border-2 border-belabolos-soft p-0.5 shadow-leve">
-                    <div class="flex flex-col">
-                        <span class="text-base sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">Bela Bolos</span>
-                        <span class="text-[9px] sm:text-[10px] text-belabolos uppercase tracking-widest font-semibold italic -mt-0.5 sm:-mt-1">Cake Designer</span>
+                <a href="#inicio" class="flex items-center gap-3 sm:gap-3.5 shrink-0 py-0.5">
+                    <img src="img/logo.jpeg" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Logo Bela Bolos" class="h-11 w-11 sm:h-12 sm:w-12 object-cover rounded-full ring-2 ring-belabolos-soft/70 ring-offset-2 ring-offset-white shadow-leve">
+                    <div class="flex flex-col justify-center">
+                        <div class="flex items-center gap-1.5">
+                            <span class="text-[17px] sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase leading-none">Bela Bolos</span>
+                            <span class="text-sm sm:text-base leading-none" title="Moçambique" aria-label="Bandeira de Moçambique">🇲🇿</span>
+                        </div>
+                        <span class="text-[10px] sm:text-[11px] text-belabolos uppercase tracking-[0.18em] font-bold mt-1 leading-none">Cake Designer</span>
                     </div>
                 </a>
 
@@ -146,10 +149,10 @@
                 </nav>
 
                 <!-- Botão "Meu Pedido" (abre o carrinho) -->
-                <button onclick="toggleCarrinho()" aria-label="Abrir o meu pedido" class="relative bg-belabolos-light hover:bg-belabolos-soft/20 text-belabolos px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition flex items-center gap-2 font-medium text-xs sm:text-sm border border-belabolos-border shrink-0">
+                <button onclick="toggleCarrinho()" aria-label="Abrir o meu pedido" class="relative bg-belabolos-light hover:bg-belabolos-soft/20 text-belabolos px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition flex items-center gap-2 font-semibold text-xs sm:text-sm border border-belabolos-border shrink-0 shadow-leve">
                     <i class="fa-solid fa-bag-shopping text-belabolos text-sm sm:text-base"></i>
                     <span class="hidden sm:inline">Meu Pedido</span>
-                    <span id="cart-count-header" class="bg-belabolos text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
+                    <span id="cart-count-header" class="bg-belabolos text-white text-[10px] font-bold min-w-[20px] h-5 px-1 rounded-full flex items-center justify-center">0</span>
                 </button>
             </div>
         </div>
@@ -167,7 +170,7 @@
                         <i class="fa-solid fa-heart text-belabolos"></i> Doçura que Encanta!
                     </div>
                     <h1 class="text-3xl sm:text-4xl lg:text-6xl font-light tracking-tight text-gray-900 leading-tight">Bela Bolos <span class="font-extrabold text-belabolos">Cake Designer</span></h1>
-                    <p class="text-gray-600 text-sm sm:text-base lg:text-lg font-normal italic">"Cada mordida, um momento especial! 🎂✨"</p>
+                    <p class="text-gray-600 text-sm sm:text-base lg:text-lg font-normal italic">"Cada mordida, um momento especial!"</p>
                     <p class="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto md:mx-0">
                         Bolos molhados e tradicionais para todas as ocasiões, biscoitos artesanais feitos à mão com ingredientes selecionados, e muito amor em cada detalhe 🇲🇿.
                     </p>
@@ -1888,4 +1891,3 @@
     </script>
 </body>
 </html>
-```[cite: 10]
