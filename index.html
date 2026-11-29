@@ -1,22 +1,83 @@
 <!DOCTYPE html>
+<!--
+=====================================================================================
+  BELA BOLOS | CAKE DESIGNER  —  SITE DE ENCOMENDAS (ficheiro único: index.html)
+=====================================================================================
+
+  GUIA RÁPIDO DE EDIÇÃO (tudo o que muda com frequência está no <script> no fim):
+
+  1) Telefone / M-Pesa / Banco / Morada / Instagram / regras (4 dias, 50%, etc.)
+        -> objecto  CONFIG
+  2) Preços e produtos (bolos, biscoitos, doces)
+        -> lista  produtosBelaBolos  (cada produto tem as suas opções e fotos)
+  3) Fotos
+        -> pasta  img/bolos/  e  img/docinho/  (o caminho de cada foto está no produto)
+        -> img/logo.jpeg (ícone redondo do topo)  e  img/folheto.jpeg (cartaz da página inicial)
+  4) Cores da marca
+        -> tailwind.config (logo abaixo, no <head>)
+
+  COMO FUNCIONA O PEDIDO:
+     Cliente escolhe produto -> tamanho (e opcionalmente sabor / papel de açúcar)
+     -> "Carrinho" ou "Comprar Já" -> escolhe data/hora de LEVANTAMENTO
+     -> o site abre o WhatsApp da Bela Bolos com o pedido já escrito.
+     (Não há entregas ao domicílio: só levantamento. Encomendas com 4 dias de antecedência,
+      sinal de 50%, tal como na tabela de preços oficial.)
+
+  Dependências externas (CDN): Tailwind CSS, Google Fonts, Font Awesome.
+=====================================================================================
+-->
 <html lang="pt-PT" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <!-- Permitimos zoom com os dedos (acessibilidade) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Bela Bolos | Cake Designer & Confeitaria Artesanal</title>
+    <meta name="description" content="Bela Bolos – Cake Designer em Belo Horizonte. Bolos personalizados, biscoitos artesanais e doces. Veja a tabela de preços e encomende pelo WhatsApp: +258 85 070 1104.">
+    <meta name="theme-color" content="#D91B5C">
+    <link rel="icon" type="image/jpeg" href="img/logo.jpeg">
+
+    <!-- Pré-visualização quando o link é partilhado (WhatsApp/Facebook).
+         Nota: para algumas redes funcionar, troque por o endereço completo do site, ex: https://seusite.com/img/folheto.jpeg -->
+    <meta property="og:title" content="Bela Bolos | Cake Designer">
+    <meta property="og:description" content="Doçura que Encanta! Bolos personalizados e biscoitos artesanais. Encomende pelo WhatsApp.">
+    <meta property="og:image" content="img/folheto.jpeg">
+    <meta property="og:type" content="website">
+
+    <!-- Dados estruturados para o Google (negócio local) — se mudar morada/telefone, actualize aqui também -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Bakery",
+      "name": "Bela Bolos - Cake Designer",
+      "telephone": "+258850701104",
+      "image": "img/folheto.jpeg",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Rua Anabela Cossa, casa nº 148",
+        "addressLocality": "Belo Horizonte",
+        "addressCountry": "MZ"
+      },
+      "sameAs": ["https://instagram.com/bela.bolos"]
+    }
+    </script>
+
+    <!-- Tailwind CSS (estilos) -->
     <script src="https://cdn.tailwindcss.com"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Font Awesome (ícones) -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
     <script>
+        /* ---------- CORES DA MARCA (rosa do logo Bela Bolos) ---------- */
         tailwind.config = {
             theme: {
                 extend: {
                     colors: {
-                        belabolos: '#D91B5C',          /* Rosa escuro / Carmim principal do logo */
+                        belabolos: '#D91B5C',            /* Rosa escuro / carmim principal do logo */
                         'belabolos-soft': '#F43F5E',     /* Rosa vivo de apoio */
-                        'belabolos-dark': '#9F1239',     /* Rosa escuro para hover */
+                        'belabolos-dark': '#9F1239',     /* Rosa escuro (hover dos botões) */
                         'belabolos-light': '#FFF1F2',    /* Fundo rosa bem suave */
                         'belabolos-cream': '#FFF9FA',    /* Creme rosado suave */
                         'belabolos-border': '#FECDD3'    /* Bordas delicadas */
@@ -28,38 +89,65 @@
             }
         }
     </script>
+
     <style>
+        /* Fundo geral e remoção do "flash" cinzento ao tocar em botões no telemóvel */
         body { background-color: #FFF9FA; -webkit-tap-highlight-color: transparent; }
+
+        /* Esconde a barra de scroll das listas horizontais (categorias) */
         .scroll-clean::-webkit-scrollbar { display: none; }
         .scroll-clean { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* Categorias: centradas quando cabem, com scroll (sem cortar) quando não cabem */
+        #container-categorias > :first-child { margin-left: auto; }
+        #container-categorias > :last-child { margin-right: auto; }
+
+        /* Transição suave ao trocar de foto nos cartões */
         .img-fade { transition: opacity 0.3s ease-in-out, transform 0.3s ease-out; }
+
+        /* Pequeno zoom nas fotos ao passar o rato */
+        .group:hover .zoom-hover { transform: scale(1.03); }
+        .zoom-hover { transition: transform 0.5s ease; }
+
+        /* Sombra muito leve usada em vários cartões */
+        .shadow-leve { box-shadow: 0 1px 3px rgba(0,0,0,0.06); }
+
+        /* Cabeçalho fixo não tapa os títulos quando se clica no menu */
+        section[id] { scroll-margin-top: 88px; }
     </style>
 </head>
+
 <body class="text-gray-700 antialiased selection:bg-belabolos selection:text-white pb-24 md:pb-0">
 
-    <!-- NAV BAR CLEAN -->
-    <header class="bg-white/90 backdrop-blur-md shadow-xs sticky top-0 z-40 border-b border-belabolos-border/40">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex justify-between h-20 items-center">
-                <a href="#inicio" class="flex items-center gap-3">
-                    <img src="imagens/logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Bela Bolos Logo" class="h-12 w-12 object-cover rounded-full border-2 border-belabolos-soft p-0.5 shadow-xs">
+    <!-- =====================================================================
+         BARRA DE NAVEGAÇÃO (topo, fica fixa ao descer a página)
+         ===================================================================== -->
+    <header class="bg-white/90 backdrop-blur-md shadow-sm sticky top-0 z-40 border-b border-belabolos-border/40">
+        <div class="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-18 sm:h-20 items-center gap-2">
+                <!-- Logo + nome -->
+                <a href="#inicio" class="flex items-center gap-2.5 sm:gap-3 shrink-0">
+                    <img src="img/logo.jpeg" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Logo Bela Bolos" class="h-10 w-10 sm:h-12 sm:w-12 object-cover rounded-full border-2 border-belabolos-soft p-0.5 shadow-leve">
                     <div class="flex flex-col">
-                        <span class="text-lg sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">Bela Bolos</span>
-                        <span class="text-[9px] sm:text-[10px] text-belabolos uppercase tracking-widest font-semibold italic -mt-1">Cake Designer</span>
+                        <span class="text-base sm:text-xl font-extrabold text-gray-900 tracking-tight uppercase">Bela Bolos</span>
+                        <span class="text-[9px] sm:text-[10px] text-belabolos uppercase tracking-widest font-semibold italic -mt-0.5 sm:-mt-1">Cake Designer</span>
                     </div>
                 </a>
-                
-                <nav class="hidden md:flex space-x-8 font-medium text-sm text-gray-600">
+
+                <!-- Menu (só aparece em ecrãs grandes; no telemóvel usa-se a barra de baixo) -->
+                <nav class="hidden md:flex space-x-4 lg:space-x-7 font-medium text-xs lg:text-sm text-gray-600">
                     <a href="#inicio" class="hover:text-belabolos transition duration-200">Início</a>
-                    <a href="#kits" class="hover:text-belabolos transition duration-200 text-belabolos font-semibold">Kits de Aniversário</a>
                     <a href="#cardapio" class="hover:text-belabolos transition duration-200">Menu & Produtos</a>
+                    <a href="#precos" class="hover:text-belabolos transition duration-200">Tabela de Preços</a>
                     <a href="#galeria" class="hover:text-belabolos transition duration-200">Galeria</a>
                     <a href="#calculadora" class="hover:text-belabolos transition duration-200">Calculadora</a>
+                    <a href="#regras" class="hover:text-belabolos transition duration-200">Como Encomendar</a>
                     <a href="#contacto-secao" class="hover:text-belabolos transition duration-200">Contacto</a>
                 </nav>
 
-                <button onclick="toggleCarrinho()" class="relative bg-belabolos-light hover:bg-belabolos-soft/20 text-belabolos px-4 py-2.5 rounded-full transition flex items-center gap-2 font-medium text-sm border border-belabolos-border">
-                    <i class="fa-solid fa-bag-shopping text-belabolos text-base"></i>
+                <!-- Botão "Meu Pedido" (abre o carrinho) -->
+                <button onclick="toggleCarrinho()" aria-label="Abrir o meu pedido" class="relative bg-belabolos-light hover:bg-belabolos-soft/20 text-belabolos px-3.5 sm:px-4 py-2 sm:py-2.5 rounded-full transition flex items-center gap-2 font-medium text-xs sm:text-sm border border-belabolos-border shrink-0">
+                    <i class="fa-solid fa-bag-shopping text-belabolos text-sm sm:text-base"></i>
                     <span class="hidden sm:inline">Meu Pedido</span>
                     <span id="cart-count-header" class="bg-belabolos text-white text-[10px] font-bold w-5 h-5 rounded-full flex items-center justify-center">0</span>
                 </button>
@@ -67,172 +155,205 @@
         </div>
     </header>
 
-    <!-- HERO SECTION CLEAN -->
-    <section id="inicio" class="relative text-gray-800 min-h-[60vh] flex items-center overflow-hidden bg-gradient-to-br from-white via-belabolos-cream to-belabolos-light">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 py-12 md:py-20">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 items-center">
-                <div class="space-y-5 text-center md:text-left">
-                    <div class="inline-flex items-center gap-2 bg-white text-belabolos border border-belabolos-border px-4 py-1.5 rounded-full text-xs font-semibold tracking-wide uppercase shadow-xs">
+    <!-- =====================================================================
+         HERO / PÁGINA INICIAL
+         ===================================================================== -->
+    <section id="inicio" class="relative text-gray-800 min-h-[58vh] flex items-center overflow-hidden bg-gradient-to-br from-white via-belabolos-cream to-belabolos-light">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full relative z-20 py-10 sm:py-14 md:py-20">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12 items-center">
+                <!-- Texto -->
+                <div class="space-y-4 sm:space-y-5 text-center md:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white text-belabolos border border-belabolos-border px-3.5 sm:px-4 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold tracking-wide uppercase shadow-leve">
                         <i class="fa-solid fa-heart text-belabolos"></i> Doçura que Encanta!
                     </div>
-                    <h1 class="text-3xl sm:text-5xl lg:text-6xl font-light tracking-tight text-gray-900 leading-tight">Bela Bolos <span class="font-extrabold text-belabolos">Cake Designer</span></h1>
-                    <p class="text-gray-600 text-base sm:text-lg font-normal italic">"Cada mordida, um momento especial! 🎂✨"</p>
+                    <h1 class="text-3xl sm:text-4xl lg:text-6xl font-light tracking-tight text-gray-900 leading-tight">Bela Bolos <span class="font-extrabold text-belabolos">Cake Designer</span></h1>
+                    <p class="text-gray-600 text-sm sm:text-base lg:text-lg font-normal italic">"Cada mordida, um momento especial! 🎂✨"</p>
                     <p class="text-gray-500 text-xs sm:text-sm leading-relaxed max-w-lg mx-auto md:mx-0">
-                        Bolos personalizados para todas as ocasiões, biscoitos artesanais feitos com amor e com ingredientes selecionados 🇲🇿.
+                        Bolos personalizados para todas as ocasiões, biscoitos artesanais feitos à mão com ingredientes selecionados, e muito amor em cada detalhe 🇲🇿.
                     </p>
-                    <div class="pt-3 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
-                        <a href="#kits" class="bg-belabolos hover:bg-belabolos-dark text-white font-semibold px-7 py-3.5 rounded-full shadow-sm transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
-                            <i class="fa-solid fa-gift"></i> Ver Kits de Aniversário
-                        </a>
-                        <a href="#cardapio" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 font-semibold px-7 py-3.5 rounded-full shadow-xs transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                    <!-- Morada (preenchida automaticamente a partir do CONFIG) -->
+                    <p class="text-gray-500 text-xs flex items-center gap-2 justify-center md:justify-start">
+                        <i class="fa-solid fa-location-dot text-belabolos"></i>
+                        <span data-cfg="morada"></span>
+                    </p>
+                    <div class="pt-2 flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
+                        <a href="#cardapio" class="bg-belabolos hover:bg-belabolos-dark text-white font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-sm transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
                             Ver Menu Completo <i class="fa-solid fa-arrow-down"></i>
                         </a>
+                        <a href="#precos" class="bg-white hover:bg-gray-50 text-gray-800 border border-gray-200 font-semibold px-6 sm:px-7 py-3 sm:py-3.5 rounded-full shadow-leve transition-all duration-300 text-center uppercase tracking-wider text-xs flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-tags text-belabolos"></i> Tabela de Preços
+                        </a>
                     </div>
                 </div>
 
-                <!-- IMAGEM HERO LOGO -->
+                <!-- Cartaz da Bela Bolos (folheto) -->
                 <div class="flex justify-center md:justify-end">
-                    <div class="relative w-full max-w-md aspect-square rounded-3xl overflow-hidden shadow-sm bg-white p-3 border border-belabolos-border/50 group">
-                        <img src="imagens/logo.png" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Bela Bolos Logo" class="w-full h-full object-cover rounded-2xl group-hover:scale-102 transition duration-500 cursor-zoom-in">
+                    <div class="relative w-full max-w-[280px] sm:max-w-sm rounded-3xl overflow-hidden shadow-md bg-white p-2.5 sm:p-3 border border-belabolos-border/50 group">
+                        <img src="img/folheto.jpeg" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Cartaz Bela Bolos - Biscoitos artesanais" class="w-full h-auto rounded-2xl zoom-hover cursor-zoom-in">
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- SEÇÃO: KIT ESPECIAL DE ANIVERSÁRIO -->
-    <section id="kits" class="bg-white py-16 border-b border-gray-100">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center space-y-2 mb-10">
-                <span class="text-belabolos text-xs font-bold uppercase tracking-widest bg-belabolos-light px-3.5 py-1 rounded-full border border-belabolos-border">
-                    <i class="fa-solid fa-cake-candles mr-1"></i> Especial Festas
-                </span>
-                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Kit de Aniversário Especial</h2>
-                <p class="text-gray-500 text-xs sm:text-sm">A combinação perfeita para celebrar com elegância, sabor e carinho.</p>
-                <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
+    <!-- =====================================================================
+         FAIXA "PORQUÊ BELA BOLOS" (3 destaques rápidos)
+         ===================================================================== -->
+    <section class="bg-white border-y border-gray-100">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-8 grid grid-cols-1 sm:grid-cols-3 gap-6 text-center">
+            <div class="space-y-1">
+                <i class="fa-solid fa-hand-holding-heart text-belabolos text-lg sm:text-xl"></i>
+                <h3 class="font-bold text-gray-900 text-sm">Feitos à mão</h3>
+                <p class="text-xs text-gray-500">Cada bolo e biscoito é preparado com carinho, um a um.</p>
             </div>
-
-            <div class="max-w-3xl mx-auto bg-belabolos-cream rounded-3xl overflow-hidden shadow-xs border border-belabolos-border p-6 sm:p-8 flex flex-col md:flex-row gap-8 items-center">
-                <div class="w-full md:w-1/2 relative aspect-[4/3] rounded-2xl overflow-hidden shadow-xs bg-white group">
-                    <img id="img-kit-aniversario" src="imagens/boloaniver.jpeg" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="Kit de Aniversário Bela Bolos" class="w-full h-full object-cover img-fade cursor-zoom-in">
-                    
-                    <button onclick="mudarFotoKit(-1)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs opacity-0 group-hover:opacity-100">
-                        <i class="fa-solid fa-chevron-left text-xs"></i>
-                    </button>
-                    <button onclick="mudarFotoKit(1)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-8 h-8 rounded-full flex items-center justify-center transition shadow-xs opacity-0 group-hover:opacity-100">
-                        <i class="fa-solid fa-chevron-right text-xs"></i>
-                    </button>
-                </div>
-                <div class="w-full md:w-1/2 space-y-4">
-                    <span class="bg-white text-belabolos border border-belabolos-border text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider inline-block">Kit Aniversário Completo</span>
-                    <h3 class="text-2xl font-bold text-gray-900">Kit Festa Encanto & Sabor</h3>
-                    <p class="text-2xl font-bold text-belabolos">6.800,00 MT <span class="text-xs text-gray-400 font-normal line-through">7.500 MT</span></p>
-                    <ul class="text-xs text-gray-600 space-y-2 pt-2 border-t border-belabolos-border/50">
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-belabolos"></i> 1 Bolo de Aniversário Personalizado (Cake Design)</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-belabolos"></i> 1 Dúzia de Cupcakes Decorados</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-belabolos"></i> 1 KG de Biscoitos Artesanais Sortidos</li>
-                        <li class="flex items-center gap-2"><i class="fa-solid fa-check text-belabolos"></i> Topo Temático Personalizado com Nome</li>
-                    </ul>
-                    <div class="pt-4">
-                        <button onclick="abrirModalPedidoDireto('Kit Festa Encanto & Sabor', '6.800,00 MT')" class="w-full bg-belabolos hover:bg-belabolos-dark text-white py-3.5 rounded-full font-semibold text-xs transition duration-300 flex items-center justify-center gap-2 shadow-xs uppercase tracking-wider">
-                            <i class="fa-brands fa-whatsapp text-base"></i> Encomendar Kit de Aniversário
-                        </button>
-                    </div>
-                </div>
+            <div class="space-y-1">
+                <i class="fa-solid fa-leaf text-belabolos text-lg sm:text-xl"></i>
+                <h3 class="font-bold text-gray-900 text-sm">Ingredientes selecionados</h3>
+                <p class="text-xs text-gray-500">Sabor e qualidade em cada fatia e em cada biscoito.</p>
+            </div>
+            <div class="space-y-1">
+                <i class="fa-solid fa-wand-magic-sparkles text-belabolos text-lg sm:text-xl"></i>
+                <h3 class="font-bold text-gray-900 text-sm">Bolos personalizados</h3>
+                <p class="text-xs text-gray-500">Temas, nomes e decoração à sua medida (Cake Design).</p>
             </div>
         </div>
     </section>
 
-    <!-- SEÇÃO: PRODUTOS / CATEGORIAS -->
-    <section id="cardapio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-16">
-        <div class="text-center space-y-2 mb-10">
+    <!-- =====================================================================
+         SECÇÃO: MENU / PRODUTOS (cartões gerados pelo script a partir da lista de produtos)
+         ===================================================================== -->
+    <section id="cardapio" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
+        <div class="text-center space-y-2 mb-8 sm:mb-10">
             <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Nossas Delícias e Produtos</h2>
-            <p class="text-gray-500 text-xs sm:text-sm">Explore o nosso menu completo de confeitaria e biscoitos artesanais</p>
+            <p class="text-gray-500 text-xs sm:text-sm">Bolos, biscoitos artesanais e doces — clique em opções para ver a lista e encomendar</p>
             <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
         </div>
 
-        <div class="max-w-lg mx-auto mb-8">
-            <div class="relative flex items-center bg-white shadow-xs border border-gray-200 rounded-full overflow-hidden focus-within:border-belabolos focus-within:ring-1 focus-within:ring-belabolos transition-all">
-                <span class="pl-5 text-gray-400"><i class="fa-solid fa-magnifying-glass"></i></span>
-                <input type="text" id="campo-busca" oninput="filtrarProdutos()" placeholder="Procurar bolos, biscoitos, cupcakes..." class="w-full pl-3 pr-5 py-3.5 text-sm bg-transparent outline-none text-gray-700">
+        <!-- Campo de pesquisa -->
+        <div class="max-w-lg mx-auto mb-6 sm:mb-8">
+            <div class="relative flex items-center bg-white shadow-leve border border-gray-200 rounded-full overflow-hidden focus-within:border-belabolos focus-within:ring-1 focus-within:ring-belabolos transition-all">
+                <span class="pl-4 sm:pl-5 text-gray-400"><i class="fa-solid fa-magnifying-glass text-xs sm:text-sm"></i></span>
+                <input type="text" id="campo-busca" oninput="filtrarProdutos()" placeholder="Procurar chocolate, red velvet, biscoitos..." aria-label="Procurar produtos" class="w-full pl-3 pr-4 sm:pr-5 py-3 sm:py-3.5 text-xs sm:text-sm bg-transparent outline-none text-gray-700">
             </div>
         </div>
 
-        <!-- CATEGORIAS -->
-        <div class="w-full border-b border-gray-200/60 mb-10 overflow-hidden">
-            <div class="flex space-x-2 overflow-x-auto pb-3 scroll-clean justify-start md:justify-center" id="container-categorias">
-                <button onclick="filtrarCategoria('todos', this)" class="btn-cat shrink-0 px-5 py-2.5 rounded-full font-semibold bg-belabolos text-white text-xs sm:text-sm transition shadow-xs">Todos</button>
-                <button onclick="filtrarCategoria('biscoitos', this)" class="btn-cat shrink-0 px-5 py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition">Biscoitos Artesanais</button>
-                <button onclick="filtrarCategoria('bolos_tematicos', this)" class="btn-cat shrink-0 px-5 py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition">Bolos Temáticos & Infantil</button>
-                <button onclick="filtrarCategoria('casamento_elegante', this)" class="btn-cat shrink-0 px-5 py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition">Casamento & Elegantes</button>
-                <button onclick="filtrarCategoria('doces_cupcakes', this)" class="btn-cat shrink-0 px-5 py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition">Doces & Cupcakes</button>
-            </div>
+        <!-- Botões de categorias (criados pelo script: renderizarCategorias) -->
+        <div class="w-full border-b border-gray-200/60 mb-8 sm:mb-10 overflow-hidden">
+            <div class="flex space-x-2 overflow-x-auto pb-3 scroll-clean" id="container-categorias"></div>
         </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6" id="lista-produtos"></div>
+        <!-- Grelha de produtos (criada pelo script: renderizarProdutos) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6" id="lista-produtos"></div>
+        <p class="text-center text-[11px] text-gray-400 italic mt-8">As fotos mostram exemplos do nosso trabalho; a decoração, as cores e o tema são personalizados ao seu gosto. Fotos marcadas como "ilustrativa" são apenas um exemplo de acabamento.</p>
     </section>
 
-    <!-- GALERIA DE FOTOS -->
-    <section id="galeria" class="bg-white py-16 border-t border-gray-100">
+    <!-- =====================================================================
+         SECÇÃO: TABELA DE PREÇOS (gerada a partir da mesma lista de produtos,
+         por isso basta alterar os preços num único sítio)
+         ===================================================================== -->
+    <section id="precos" class="bg-white py-12 sm:py-16 border-t border-gray-100">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-8 sm:mb-10">
+                <span class="text-belabolos text-xs font-bold uppercase tracking-widest bg-belabolos-light px-3.5 py-1 rounded-full border border-belabolos-border">
+                    <i class="fa-solid fa-tags mr-1"></i> Preços
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Tabela de Preços dos Bolos</h2>
+                <p class="text-gray-500 text-xs sm:text-sm">Toque numa linha para ver opções e encomendar. Valores em Meticais (MT).</p>
+                <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
+            </div>
+
+            <!-- Tabela dos bolos -->
+            <div class="overflow-x-auto rounded-2xl border border-belabolos-border bg-white shadow-leve">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-belabolos text-white uppercase tracking-wider text-[10px] sm:text-xs">
+                        <tr>
+                            <th class="px-3 sm:px-4 py-3 font-bold">Tipo de Bolo</th>
+                            <th class="px-2 sm:px-4 py-3 font-bold text-right">Pequeno</th>
+                            <th class="px-2 sm:px-4 py-3 font-bold text-right">Médio</th>
+                            <th class="px-2 sm:px-4 py-3 font-bold text-right">Grande</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela" class="divide-y divide-belabolos-border/50"></tbody>
+                </table>
+            </div>
+
+            <!-- Biscoitos e doces -->
+            <h3 class="text-base sm:text-lg font-bold text-gray-900 mt-10 sm:mt-12 mb-4 text-center">Biscoitos & Doces</h3>
+            <div class="overflow-x-auto rounded-2xl border border-belabolos-border bg-white shadow-leve">
+                <table class="w-full text-left text-xs sm:text-sm">
+                    <thead class="bg-belabolos text-white uppercase tracking-wider text-[10px] sm:text-xs">
+                        <tr>
+                            <th class="px-3 sm:px-4 py-3 font-bold">Produto</th>
+                            <th class="px-3 sm:px-4 py-3 font-bold text-right">Preço</th>
+                        </tr>
+                    </thead>
+                    <tbody id="corpo-tabela-doces" class="divide-y divide-belabolos-border/50"></tbody>
+                </table>
+            </div>
+
+            <!-- Notas importantes (iguais à tabela oficial) -->
+            <div class="mt-6 bg-belabolos-cream border border-belabolos-border rounded-2xl p-4 sm:p-5 text-xs text-gray-600 space-y-1.5">
+                <p class="font-bold text-belabolos uppercase tracking-wider text-[11px]"><i class="fa-solid fa-circle-info mr-1"></i> Nota bem</p>
+                <p>• Bolos com folha de papel de açúcar têm um acréscimo de <strong id="nota-papel"></strong>.</p>
+                <p>• Bolos altos (cilindro): o preço varia em função do modelo e do tamanho — peça orçamento.</p>
+                <p>• Veja abaixo, em <a href="#regras" class="text-belabolos font-semibold underline">Como Encomendar</a>, as regras de antecedência, sinal e levantamento.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         GALERIA DE FOTOS (com filtro Bolos / Doces e "ver mais")
+         ===================================================================== -->
+    <section id="galeria" class="bg-belabolos-cream py-12 sm:py-16 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center space-y-2 mb-10">
+            <div class="text-center space-y-2 mb-6 sm:mb-8">
                 <span class="text-belabolos text-xs font-bold uppercase tracking-widest bg-belabolos-light px-3.5 py-1 rounded-full border border-belabolos-border">
                     <i class="fa-solid fa-camera mr-1"></i> Portfólio
                 </span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Galeria de Trabalhos</h2>
-                <p class="text-gray-500 text-xs sm:text-sm">Algumas das nossas criações doces feitas com dedicação</p>
+                <p class="text-gray-500 text-xs sm:text-sm">Algumas das nossas criações feitas com dedicação</p>
                 <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
             </div>
 
-            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
-                <div onclick="abrirZoom('imagens/boloaniver.jpeg')" class="relative overflow-hidden rounded-2xl aspect-square bg-belabolos-cream group shadow-xs hover:shadow-sm transition cursor-pointer border border-gray-100">
-                    <img src="imagens/boloaniver.jpeg" onerror="tratarErroImagem(this)" alt="Bolo Decorado" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-belabolos/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-white text-xl"></i>
-                    </div>
-                </div>
-                <div onclick="abrirZoom('imagens/boloaniver3.jpeg')" class="relative overflow-hidden rounded-2xl aspect-square bg-belabolos-cream group shadow-xs hover:shadow-sm transition cursor-pointer border border-gray-100">
-                    <img src="imagens/boloaniver3.jpeg" onerror="tratarErroImagem(this)" alt="Bolo Especial" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-belabolos/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-white text-xl"></i>
-                    </div>
-                </div>
-                <div onclick="abrirZoom('imagens/combosalgados.jpeg')" class="relative overflow-hidden rounded-2xl aspect-square bg-belabolos-cream group shadow-xs hover:shadow-sm transition cursor-pointer border border-gray-100">
-                    <img src="imagens/combosalgados.jpeg" onerror="tratarErroImagem(this)" alt="Biscoitos Artesanais" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-belabolos/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-white text-xl"></i>
-                    </div>
-                </div>
-                <div onclick="abrirZoom('imagens/mesadoces.jpeg')" class="relative overflow-hidden rounded-2xl aspect-square bg-belabolos-cream group shadow-xs hover:shadow-sm transition cursor-pointer border border-gray-100">
-                    <img src="imagens/mesadoces.jpeg" onerror="tratarErroImagem(this)" alt="Doces Confeitaria" class="w-full h-full object-cover group-hover:scale-105 transition duration-500">
-                    <div class="absolute inset-0 bg-belabolos/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
-                        <i class="fa-solid fa-magnifying-glass-plus text-white text-xl"></i>
-                    </div>
-                </div>
+            <!-- Filtro da galeria -->
+            <div class="flex flex-wrap justify-center gap-2 mb-6 sm:mb-8" id="filtros-galeria">
+                <button onclick="filtrarGaleria('todos', this)" class="btn-gal px-4 sm:px-5 py-2 rounded-full text-xs font-semibold bg-belabolos text-white transition">Tudo</button>
+                <button onclick="filtrarGaleria('bolos', this)" class="btn-gal px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-gray-600 bg-white border border-gray-200 hover:text-belabolos transition">Bolos</button>
+                <button onclick="filtrarGaleria('doces', this)" class="btn-gal px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-gray-600 bg-white border border-gray-200 hover:text-belabolos transition">Biscoitos & Doces</button>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-3 sm:gap-4" id="grelha-galeria"></div>
+
+            <div class="text-center mt-8">
+                <button id="btn-ver-mais-galeria" onclick="verMaisGaleria()" class="bg-white border border-belabolos-border text-belabolos hover:bg-belabolos-light font-semibold px-6 py-3 rounded-full text-xs uppercase tracking-wider transition">
+                    Ver mais fotos <i class="fa-solid fa-chevron-down ml-1"></i>
+                </button>
             </div>
         </div>
     </section>
 
-    <!-- CALCULADORA DE EVENTOS -->
-    <section id="calculadora" class="bg-belabolos-cream py-16 border-t border-gray-100">
+    <!-- =====================================================================
+         CALCULADORA DE QUANTIDADES / ESTIMATIVA PARA O EVENTO
+         ===================================================================== -->
+    <section id="calculadora" class="bg-white py-12 sm:py-16 border-t border-gray-100">
         <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center space-y-2 mb-10">
+            <div class="text-center space-y-2 mb-8 sm:mb-10">
                 <span class="text-xs font-semibold text-belabolos uppercase tracking-wider">Planeamento do Evento</span>
                 <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Calculadora de Quantidades</h2>
-                <p class="text-gray-500 text-xs sm:text-sm">Calcule a quantidade ideal de biscoitos e bolo para a sua festa</p>
+                <p class="text-gray-500 text-xs sm:text-sm">Calcule o tamanho do bolo e a quantidade de biscoitos para a sua festa</p>
                 <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
             </div>
 
-            <div class="bg-white rounded-3xl p-6 sm:p-10 shadow-xs border border-belabolos-border space-y-6">
-                <form id="formCalculadora" onsubmit="calcularEvento(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <div class="bg-belabolos-cream rounded-3xl p-5 sm:p-10 shadow-leve border border-belabolos-border space-y-6">
+                <form id="formCalculadora" onsubmit="calcularEvento(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-4 sm:gap-6">
                     <div>
                         <label for="calcPessoas" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Nº de Convidados *</label>
-                        <input type="number" id="calcPessoas" min="1" placeholder="Ex: 25" required class="w-full p-3.5 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-belabolos bg-belabolos-cream/50">
+                        <input type="number" id="calcPessoas" min="1" placeholder="Ex: 25" required class="w-full p-3 sm:p-3.5 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-belabolos bg-white">
                     </div>
 
                     <div>
                         <label for="calcTipo" class="block text-xs font-bold text-gray-600 uppercase tracking-wider mb-2">Tipo de Evento *</label>
-                        <select id="calcTipo" required class="w-full p-3.5 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-belabolos bg-belabolos-cream/50">
+                        <select id="calcTipo" required class="w-full p-3 sm:p-3.5 border border-gray-200 rounded-2xl text-sm focus:outline-none focus:border-belabolos bg-white">
                             <option value="Aniversário Infantil">Aniversário Infantil</option>
                             <option value="Aniversário Adulto">Aniversário Adulto</option>
                             <option value="Casamento / Bodas">Casamento / Bodas</option>
@@ -241,33 +362,35 @@
                     </div>
 
                     <div class="sm:col-span-2 pt-2">
-                        <button type="submit" class="w-full bg-belabolos hover:bg-belabolos-dark text-white font-semibold py-4 rounded-full transition shadow-xs flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide">
+                        <button type="submit" class="w-full bg-belabolos hover:bg-belabolos-dark text-white font-semibold py-3.5 sm:py-4 rounded-full transition shadow-leve flex items-center justify-center gap-2 text-xs sm:text-sm uppercase tracking-wide">
                             <i class="fa-solid fa-wand-magic-sparkles"></i> Calcular Estimativa
                         </button>
                     </div>
                 </form>
 
-                <div id="resultadoCalculadora" class="hidden bg-belabolos-cream p-6 rounded-2xl border border-belabolos-border space-y-4">
+                <!-- Resultado (aparece depois de calcular) -->
+                <div id="resultadoCalculadora" class="hidden bg-white p-4 sm:p-6 rounded-2xl border border-belabolos-border space-y-4">
                     <h3 class="font-bold text-gray-900 text-sm sm:text-base border-b border-belabolos-border pb-3 flex items-center gap-2">
                         <i class="fa-solid fa-clipboard-check text-belabolos"></i> Sugestão Bela Bolos:
                     </h3>
-                    
+
                     <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs sm:text-sm">
-                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-xs">
+                        <div class="bg-belabolos-cream p-3.5 sm:p-4 rounded-xl border border-gray-100">
                             <strong class="text-gray-500 block text-[11px] uppercase">Biscoitos Artesanais:</strong>
-                            <span id="resBiscoitos" class="text-belabolos font-bold text-base mt-1 block">0.0 KG</span>
+                            <span id="resBiscoitos" class="text-belabolos font-bold text-sm sm:text-base mt-1 block">0 KG</span>
                         </div>
-                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-xs">
-                            <strong class="text-gray-500 block text-[11px] uppercase">Docinhos / Cupcakes:</strong>
-                            <span id="resDocinhos" class="text-belabolos font-bold text-base mt-1 block">0 dúzias</span>
-                        </div>
-                        <div class="bg-white p-4 rounded-xl border border-gray-100 shadow-xs">
+                        <div class="bg-belabolos-cream p-3.5 sm:p-4 rounded-xl border border-gray-100">
                             <strong class="text-gray-500 block text-[11px] uppercase">Bolo Recomendado:</strong>
-                            <span id="resBolo" class="text-belabolos font-bold text-base mt-1 block">Tamanho 18</span>
+                            <span id="resBolo" class="text-belabolos font-bold text-sm sm:text-base mt-1 block">Tamanho Pequeno</span>
+                        </div>
+                        <div class="bg-belabolos-cream p-3.5 sm:p-4 rounded-xl border border-gray-100">
+                            <strong class="text-gray-500 block text-[11px] uppercase">Estimativa a partir de:</strong>
+                            <span id="resEstimativa" class="text-belabolos font-bold text-sm sm:text-base mt-1 block">0 MT</span>
                         </div>
                     </div>
+                    <p class="text-[11px] text-gray-400 italic">Estimativa com um bolo clássico + biscoitos sortidos. Sabores especiais, decoração e papel de açúcar podem alterar o valor — confirmamos tudo por WhatsApp.</p>
 
-                    <button onclick="enviarCalculoWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full shadow-xs transition flex items-center justify-center gap-2 text-xs uppercase tracking-wide">
+                    <button onclick="enviarCalculoWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full shadow-leve transition flex items-center justify-center gap-2 text-xs uppercase tracking-wide">
                         <i class="fa-brands fa-whatsapp text-base"></i> Pedir Orçamento Deste Cálculo
                     </button>
                 </div>
@@ -275,10 +398,30 @@
         </div>
     </section>
 
-    <!-- SEÇÃO DE CONTACTO & M-PESA -->
-    <section id="contacto-secao" class="bg-white py-16 border-t border-gray-100">
+    <!-- =====================================================================
+         COMO ENCOMENDAR / REGRAS (cartões gerados a partir de CONFIG -> ver REGRAS no script)
+         ===================================================================== -->
+    <section id="regras" class="bg-belabolos-cream py-12 sm:py-16 border-t border-gray-100">
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center space-y-2 mb-8 sm:mb-10">
+                <span class="text-belabolos text-xs font-bold uppercase tracking-widest bg-belabolos-light px-3.5 py-1 rounded-full border border-belabolos-border">
+                    <i class="fa-solid fa-list-check mr-1"></i> Informações Importantes
+                </span>
+                <h2 class="text-2xl sm:text-3xl font-bold text-gray-900">Como Encomendar</h2>
+                <p class="text-gray-500 text-xs sm:text-sm">Leia com atenção antes de fazer o seu pedido</p>
+                <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5" id="lista-regras"></div>
+            <p class="text-center text-sm text-belabolos font-semibold italic mt-10">Obrigada pela preferência! 💗</p>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         CONTACTO, MORADA E PAGAMENTOS
+         ===================================================================== -->
+    <section id="contacto-secao" class="bg-white py-12 sm:py-16 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="text-center space-y-2 mb-12">
+            <div class="text-center space-y-2 mb-10 sm:mb-12">
                 <span class="text-belabolos text-xs font-bold uppercase tracking-widest bg-belabolos-light px-3 py-1 rounded-full border border-belabolos-border">
                     <i class="fa-solid fa-paper-plane mr-1"></i> Atendimento
                 </span>
@@ -287,58 +430,78 @@
                 <div class="w-12 h-0.5 bg-belabolos mx-auto mt-2"></div>
             </div>
 
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-5xl mx-auto mb-8">
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6 max-w-6xl mx-auto mb-8">
+                <!-- MORADA / LEVANTAMENTO -->
+                <div class="bg-belabolos-cream p-5 sm:p-6 rounded-3xl border border-belabolos-border shadow-leve text-center space-y-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center mx-auto text-belabolos text-base sm:text-lg shadow-leve">
+                        <i class="fa-solid fa-location-dot"></i>
+                    </div>
+                    <h3 class="font-bold text-gray-900 text-sm">Levantamento de Encomendas</h3>
+                    <p class="text-[11px] text-gray-500">Não fazemos entregas ao domicílio</p>
+                    <p class="font-semibold text-gray-800 text-xs leading-relaxed" data-cfg="morada"></p>
+                    <a data-link="mapa" target="_blank" rel="noopener noreferrer" class="inline-block font-semibold text-belabolos text-xs hover:underline">
+                        <i class="fa-solid fa-map-location-dot mr-1"></i> Ver no mapa
+                    </a>
+                </div>
+
                 <!-- TELEFONE / WHATSAPP -->
-                <div class="bg-belabolos-cream p-6 rounded-3xl border border-belabolos-border shadow-xs text-center space-y-3">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto text-belabolos text-lg shadow-xs">
+                <div class="bg-belabolos-cream p-5 sm:p-6 rounded-3xl border border-belabolos-border shadow-leve text-center space-y-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center mx-auto text-belabolos text-base sm:text-lg shadow-leve">
                         <i class="fa-solid fa-phone"></i>
                     </div>
                     <h3 class="font-bold text-gray-900 text-sm">Contactos & WhatsApp</h3>
                     <p class="text-[11px] text-gray-500">Encomendas Diretas</p>
-                    <a href="https://wa.me/258850701104" target="_blank" class="block font-bold text-belabolos hover:underline text-sm tracking-wide">
-                        +258 85 070 1104
+                    <a data-link="whatsapp" target="_blank" rel="noopener noreferrer" class="block font-bold text-belabolos hover:underline text-sm tracking-wide" data-cfg="telefoneVisivel"></a>
+                    <a data-link="whatsapp" data-wa-msg="Olá! Gostaria de fazer uma encomenda." target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 bg-green-600 hover:bg-green-700 text-white text-[11px] font-semibold px-4 py-2 rounded-full transition">
+                        <i class="fa-brands fa-whatsapp"></i> Abrir conversa
                     </a>
                 </div>
 
-                <!-- PAGAMENTO M-PESA -->
-                <div class="bg-belabolos-cream p-6 rounded-3xl border border-belabolos-border shadow-xs text-center space-y-3">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto text-red-600 text-lg shadow-xs font-bold">
+                <!-- PAGAMENTOS: M-PESA + BANCO (com botão copiar) -->
+                <div class="bg-belabolos-cream p-5 sm:p-6 rounded-3xl border border-belabolos-border shadow-leve text-center space-y-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center mx-auto text-red-600 text-base sm:text-lg shadow-leve font-bold">
                         <i class="fa-solid fa-wallet"></i>
                     </div>
-                    <h3 class="font-bold text-gray-900 text-sm">Pagamento M-Pesa</h3>
-                    <p class="text-[11px] text-gray-500">Confirmação de Encomendas</p>
-                    <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-xs border border-gray-100">
-                        <p class="font-bold text-belabolos text-xs">85 070 1104</p>
-                        <p class="text-gray-600 font-medium">Bela Bolos</p>
+                    <h3 class="font-bold text-gray-900 text-sm">Pagamento (Sinal 50%)</h3>
+                    <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-leve border border-gray-100">
+                        <p class="text-gray-400 uppercase text-[10px]">M-Pesa</p>
+                        <p class="font-bold text-belabolos text-xs" data-cfg="mpesaNumero"></p>
+                        <button onclick="copiarTexto(CONFIG.mpesaNumero.replace(/\s/g,''), this)" class="text-[10px] text-gray-500 hover:text-belabolos"><i class="fa-regular fa-copy mr-1"></i>Copiar número</button>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-leve border border-gray-100">
+                        <p class="text-gray-400 uppercase text-[10px]"><span data-cfg="bancoNome"></span> — Conta nº</p>
+                        <p class="font-bold text-belabolos text-xs break-all" data-cfg="bancoConta"></p>
+                        <p class="text-gray-600 text-[10px]" data-cfg="bancoTitulares"></p>
+                        <button onclick="copiarTexto(CONFIG.bancoConta, this)" class="text-[10px] text-gray-500 hover:text-belabolos"><i class="fa-regular fa-copy mr-1"></i>Copiar conta</button>
                     </div>
                 </div>
 
                 <!-- INSTAGRAM -->
-                <div class="bg-belabolos-cream p-6 rounded-3xl border border-belabolos-border shadow-xs text-center space-y-3">
-                    <div class="w-12 h-12 bg-white rounded-full flex items-center justify-center mx-auto text-belabolos text-lg shadow-xs">
+                <div class="bg-belabolos-cream p-5 sm:p-6 rounded-3xl border border-belabolos-border shadow-leve text-center space-y-3">
+                    <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center mx-auto text-belabolos text-base sm:text-lg shadow-leve">
                         <i class="fa-brands fa-instagram"></i>
                     </div>
                     <h3 class="font-bold text-gray-900 text-sm">Instagram</h3>
                     <p class="text-[11px] text-gray-500">Siga o nosso perfil</p>
-                    <a href="https://instagram.com/bela.bolos" target="_blank" class="inline-block font-semibold text-belabolos text-xs hover:underline">
-                        @bela.bolos
-                    </a>
+                    <a data-link="instagram" target="_blank" rel="noopener noreferrer" class="inline-block font-semibold text-belabolos text-xs hover:underline" data-cfg="instagramArroba"></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- MODAL DE PEDIDO DIRETO COM CAMPOS DE DATA E LOCAL -->
-    <div id="modalPedidoDireto" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs">
-        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-xl transform transition-all flex flex-col">
-            <div class="bg-belabolos text-white p-5 flex items-center justify-between">
-                <h3 class="font-bold text-base text-white flex items-center gap-2">
+    <!-- =====================================================================
+         MODAL: PEDIDO DIRETO (compra rápida de um produto, com data/hora de levantamento)
+         ===================================================================== -->
+    <div id="modalPedidoDireto" role="dialog" aria-modal="true" aria-label="Detalhes da encomenda" onclick="if(event.target===this) fecharModalPedidoDireto()" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
+        <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden shadow-xl transform transition-all flex flex-col max-h-[92vh]">
+            <div class="bg-belabolos text-white p-4 sm:p-5 flex items-center justify-between">
+                <h3 class="font-bold text-sm sm:text-base text-white flex items-center gap-2">
                     <i class="fa-brands fa-whatsapp text-lg"></i> Detalhes da Encomenda
                 </h3>
-                <button onclick="fecharModalPedidoDireto()" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="fecharModalPedidoDireto()" aria-label="Fechar" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <div class="p-6 space-y-4">
+            <div class="p-4 sm:p-6 space-y-4 overflow-y-auto">
                 <div class="bg-belabolos-cream p-3.5 rounded-2xl border border-belabolos-border">
                     <span class="text-[10px] text-gray-400 block uppercase">Produto Selecionado:</span>
                     <h4 id="diretoNomeProduto" class="font-bold text-gray-800 text-sm"></h4>
@@ -351,50 +514,82 @@
                         <input type="number" id="diretoQtd" value="1" min="1" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40">
                     </div>
 
-                    <div>
-                        <label for="diretoData" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Data Desejada de Entrega *</label>
-                        <input type="date" id="diretoData" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40" required>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <div>
+                            <label for="diretoData" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Data de Levantamento *</label>
+                            <input type="date" id="diretoData" class="campo-data w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40" required>
+                        </div>
+                        <div>
+                            <label for="diretoHora" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Hora *</label>
+                            <input type="time" id="diretoHora" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40" required>
+                        </div>
                     </div>
+                    <p class="text-[10px] text-gray-400 leading-snug" data-aviso-levantamento></p>
 
                     <div>
-                        <label for="diretoLocal" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Local ou Bairro de Entrega *</label>
-                        <input type="text" id="diretoLocal" placeholder="Ex: Bairro Central / Cidade" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40" required>
+                        <label for="diretoObs" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Observações (tema, mensagem no bolo, sabor...)</label>
+                        <textarea id="diretoObs" rows="2" placeholder="Ex: Tema Stitch, escrever 'Parabéns Ana'" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/40"></textarea>
                     </div>
                 </div>
 
-                <button onclick="confirmarEnviarWhatsAppDireto()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full transition shadow-xs flex items-center justify-center gap-2 text-xs uppercase tracking-wide mt-2">
+                <button onclick="confirmarEnviarWhatsAppDireto()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full transition shadow-leve flex items-center justify-center gap-2 text-xs uppercase tracking-wide mt-2">
                     <i class="fa-brands fa-whatsapp text-base"></i> Confirmar e Enviar para WhatsApp
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- MODAL DE ZOOM / LIGHTBOX -->
-    <div id="modalZoom" class="fixed inset-0 bg-black/80 z-50 hidden flex items-center justify-center p-4 backdrop-blur-sm cursor-zoom-out" onclick="fecharZoom()">
-        <button onclick="fecharZoom()" class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl z-50 p-2"><i class="fa-solid fa-xmark"></i></button>
-        <img id="imgModalZoom" src="" alt="Imagem Ampliada" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl transition-transform duration-300">
+    <!-- =====================================================================
+         MODAL: ZOOM / LIGHTBOX (foto ampliada; na galeria tem setas e contador)
+         ===================================================================== -->
+    <div id="modalZoom" role="dialog" aria-modal="true" aria-label="Foto ampliada" class="fixed inset-0 bg-black/85 z-[60] hidden flex items-center justify-center p-4 backdrop-blur-sm cursor-zoom-out" onclick="fecharZoom()">
+        <button onclick="fecharZoom()" aria-label="Fechar foto" class="absolute top-5 right-5 text-white/80 hover:text-white text-3xl z-50 p-2"><i class="fa-solid fa-xmark"></i></button>
+        <button id="zoomPrev" onclick="event.stopPropagation(); navegarZoom(-1)" aria-label="Foto anterior" class="hidden absolute left-3 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white w-11 h-11 rounded-full items-center justify-center z-50"><i class="fa-solid fa-chevron-left"></i></button>
+        <button id="zoomNext" onclick="event.stopPropagation(); navegarZoom(1)" aria-label="Foto seguinte" class="hidden absolute right-3 top-1/2 -translate-y-1/2 bg-white/20 hover:bg-white/40 text-white w-11 h-11 rounded-full items-center justify-center z-50"><i class="fa-solid fa-chevron-right"></i></button>
+        <img id="imgModalZoom" alt="Imagem ampliada" onclick="event.stopPropagation()" class="max-w-full max-h-[90vh] object-contain rounded-2xl shadow-2xl cursor-default">
+        <span id="zoomContador" class="hidden absolute bottom-5 left-1/2 -translate-x-1/2 text-white/80 text-xs bg-black/40 px-3 py-1 rounded-full"></span>
     </div>
 
-    <!-- MODAL DE ESCOLHA DE OPÇÕES -->
-    <div id="modalOpcoes" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-xs">
+    <!-- =====================================================================
+         MODAL: ESCOLHA DE OPÇÕES (tamanho, sabor, papel de açúcar)
+         ===================================================================== -->
+    <div id="modalOpcoes" role="dialog" aria-modal="true" aria-label="Escolher opção" onclick="if(event.target===this) fecharModalOpcoes()" class="fixed inset-0 bg-black/60 z-50 hidden flex items-center justify-center p-3 sm:p-4 backdrop-blur-sm">
         <div class="bg-white rounded-3xl max-w-lg w-full overflow-hidden shadow-xl transform transition-all flex flex-col max-h-[90vh]">
-            <div class="relative bg-belabolos text-white p-5 flex items-center justify-between">
-                <h3 id="modalOpcoesTitulo" class="font-bold text-base text-white">Escolher Opção</h3>
-                <button onclick="fecharModalOpcoes()" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+            <div class="relative bg-belabolos text-white p-4 sm:p-5 flex items-center justify-between">
+                <h3 id="modalOpcoesTitulo" class="font-bold text-sm sm:text-base text-white pr-6">Escolher Opção</h3>
+                <button onclick="fecharModalOpcoes()" aria-label="Fechar" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
-            
-            <div class="p-6 overflow-y-auto space-y-3 flex-1" id="modalOpcoesCorpo"></div>
 
-            <div class="p-5 border-t border-gray-100 bg-belabolos-cream flex items-center justify-between gap-3">
+            <div class="p-4 sm:p-6 overflow-y-auto space-y-4 flex-1">
+                <!-- Lista de tamanhos/opções (criada pelo script) -->
+                <div class="space-y-2.5 sm:space-y-3" id="modalOpcoesCorpo"></div>
+
+                <!-- Escolha de sabor (só aparece nos produtos que têm vários sabores) -->
+                <div id="blocoSabor" class="hidden">
+                    <label for="selectSabor" class="block text-[10px] font-bold text-gray-500 uppercase mb-1">Sabor</label>
+                    <select id="selectSabor" onchange="selecionarSaborTemp(this.value)" class="w-full p-3 border border-gray-200 rounded-xl text-sm focus:outline-none focus:border-belabolos bg-belabolos-cream/50"></select>
+                </div>
+
+                <!-- Papel de açúcar (só nos bolos) -->
+                <label id="blocoPapel" class="hidden flex items-start gap-3 p-3.5 border border-dashed border-belabolos-border rounded-2xl cursor-pointer bg-belabolos-cream/50">
+                    <input type="checkbox" id="checkPapel" onchange="alternarPapelAcucar(this.checked)" class="accent-belabolos mt-0.5">
+                    <span class="text-xs text-gray-700">
+                        <strong>Folha de papel de açúcar</strong> (imagem/tema impresso no bolo)
+                        <span class="block text-belabolos font-bold" id="textoPrecoPapel"></span>
+                    </span>
+                </label>
+            </div>
+
+            <div class="p-4 sm:p-5 border-t border-gray-100 bg-belabolos-cream flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                 <div>
                     <span class="text-[10px] text-gray-400 block uppercase">Preço</span>
-                    <span id="modalOpcoesPreco" class="text-lg font-bold text-belabolos">0 MZN</span>
+                    <span id="modalOpcoesPreco" class="text-lg font-bold text-belabolos">0 MT</span>
                 </div>
                 <div class="flex gap-2">
-                    <button onclick="abrirModalPedidoDireto(produtoSelecionadoTemp.nome + ' (' + opcaoSelecionadaTemp.nome + ')', opcaoSelecionadaTemp.preco + ' MT')" class="bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-full font-semibold text-xs transition shadow-xs flex items-center gap-1.5">
+                    <button onclick="comprarJaDoModal()" class="flex-1 sm:flex-initial bg-green-600 hover:bg-green-700 text-white px-4 py-3 rounded-full font-semibold text-xs transition shadow-leve flex items-center justify-center gap-1.5">
                         <i class="fa-brands fa-whatsapp"></i> Comprar Já
                     </button>
-                    <button onclick="confirmarAdicaoCarrinho()" class="bg-belabolos hover:bg-belabolos-dark text-white px-5 py-3 rounded-full font-semibold text-xs transition shadow-xs flex items-center gap-1.5">
+                    <button onclick="confirmarAdicaoCarrinho()" class="flex-1 sm:flex-initial bg-belabolos hover:bg-belabolos-dark text-white px-5 py-3 rounded-full font-semibold text-xs transition shadow-leve flex items-center justify-center gap-1.5">
                         <i class="fa-solid fa-cart-plus"></i> Carrinho
                     </button>
                 </div>
@@ -402,75 +597,105 @@
         </div>
     </div>
 
-    <!-- DRAWER / MODAL DO CARRINHO -->
-    <div id="carrinho-modal" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity duration-300 flex justify-end">
+    <!-- =====================================================================
+         GAVETA DO CARRINHO ("Meu Pedido")
+         ===================================================================== -->
+    <div id="carrinho-modal" role="dialog" aria-modal="true" aria-label="O meu pedido" onclick="if(event.target===this) toggleCarrinho()" class="fixed inset-0 bg-black/50 z-50 hidden transition-opacity duration-300 flex justify-end">
         <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col justify-between transform transition-transform duration-300">
-            <div class="p-5 border-b border-gray-100 flex items-center justify-between bg-belabolos text-white">
+            <div class="p-4 sm:p-5 border-b border-gray-100 flex items-center justify-between bg-belabolos text-white">
                 <div class="flex items-center gap-3">
                     <i class="fa-solid fa-bag-shopping text-white text-lg"></i>
-                    <h3 class="font-bold text-base">Seu Pedido</h3>
+                    <h3 class="font-bold text-sm sm:text-base">Seu Pedido</h3>
                 </div>
-                <button onclick="toggleCarrinho()" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
+                <button onclick="toggleCarrinho()" aria-label="Fechar carrinho" class="text-white/80 hover:text-white text-xl p-1"><i class="fa-solid fa-xmark"></i></button>
             </div>
 
-            <div class="p-5 overflow-y-auto flex-1 space-y-3" id="itens-carrinho"></div>
+            <!-- Itens (criados pelo script: atualizarCarrinho) -->
+            <div class="p-4 sm:p-5 overflow-y-auto flex-1 space-y-3" id="itens-carrinho"></div>
 
-            <div class="p-5 border-t border-gray-100 bg-belabolos-cream space-y-4">
+            <div class="p-4 sm:p-5 border-t border-gray-100 bg-belabolos-cream space-y-3 overflow-y-auto max-h-[62vh]">
+                <!-- Dados de pagamento -->
                 <div class="bg-white p-3 rounded-2xl border border-belabolos-border text-xs space-y-1">
-                    <span class="block font-bold text-belabolos uppercase tracking-wider">💳 Pagamento M-Pesa:</span>
-                    <p class="text-gray-600 text-[11px]"><strong>Nº:</strong> 85 070 1104 | <strong>Titular:</strong> Bela Bolos</p>
+                    <span class="block font-bold text-belabolos uppercase tracking-wider">💳 Sinal de 50% — M-Pesa ou Banco:</span>
+                    <p class="text-gray-600 text-[11px]"><strong>M-Pesa:</strong> <span data-cfg="mpesaNumero"></span> (<span data-cfg="mpesaTitular"></span>)</p>
+                    <p class="text-gray-600 text-[11px]"><strong><span data-cfg="bancoNome"></span>:</strong> <span data-cfg="bancoConta"></span> — <span data-cfg="bancoTitulares"></span></p>
                 </div>
 
+                <!-- Data / hora de levantamento + observações -->
                 <div class="bg-white p-3.5 rounded-2xl border border-gray-200/80 space-y-2">
-                    <span class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider">Data e Local de Entrega / Levantamento:</span>
-                    <div class="grid grid-cols-1 gap-2">
+                    <span class="block text-[11px] font-bold text-gray-700 uppercase tracking-wider">Levantamento da Encomenda:</span>
+                    <div class="grid grid-cols-2 gap-2">
                         <div>
-                            <label for="dataEntrega" class="block text-[10px] font-semibold text-gray-400 uppercase">Data Desejada *</label>
-                            <input type="date" id="dataEntrega" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50" required>
+                            <label for="dataLevantamento" class="block text-[10px] font-semibold text-gray-400 uppercase">Data *</label>
+                            <input type="date" id="dataLevantamento" class="campo-data w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50" required>
                         </div>
                         <div>
-                            <label for="localEntrega" class="block text-[10px] font-semibold text-gray-400 uppercase">Local de Entrega ou Bairro *</label>
-                            <input type="text" id="localEntrega" placeholder="Ex: Bairro Central / Cidade" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50" required>
+                            <label for="horaLevantamento" class="block text-[10px] font-semibold text-gray-400 uppercase">Hora *</label>
+                            <input type="time" id="horaLevantamento" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50" required>
                         </div>
+                    </div>
+                    <p class="text-[10px] text-gray-400 leading-snug" data-aviso-levantamento></p>
+                    <div>
+                        <label for="obsPedido" class="block text-[10px] font-semibold text-gray-400 uppercase">Observações (tema, mensagem no bolo...)</label>
+                        <textarea id="obsPedido" rows="2" placeholder="Ex: Tema Stitch, escrever 'Parabéns Ana'" class="w-full p-2.5 border border-gray-200 rounded-xl text-xs focus:outline-none focus:border-belabolos bg-belabolos-cream/50"></textarea>
                     </div>
                 </div>
 
-                <div class="flex items-center justify-between text-base font-bold text-gray-800 pt-2 border-t border-gray-200/60">
-                    <span>Total Final:</span>
-                    <span id="total-carrinho" class="text-xl text-belabolos font-bold">0 MZN</span>
+                <!-- Totais -->
+                <div class="space-y-1 pt-2 border-t border-gray-200/60">
+                    <div class="flex items-center justify-between text-sm sm:text-base font-bold text-gray-800">
+                        <span>Total Final:</span>
+                        <span id="total-carrinho" class="text-lg sm:text-xl text-belabolos font-bold">0 MT</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-600">
+                        <span>Sinal a pagar agora (<span data-cfg="sinalPercentual"></span>%):</span>
+                        <span id="sinal-carrinho" class="font-bold text-gray-800">0 MT</span>
+                    </div>
+                    <div class="flex items-center justify-between text-xs text-gray-600">
+                        <span>Restante no levantamento:</span>
+                        <span id="restante-carrinho" class="font-bold text-gray-800">0 MT</span>
+                    </div>
                 </div>
 
-                <button onclick="enviarPedidoWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full shadow-xs transition flex items-center justify-center gap-2 text-xs uppercase tracking-wide">
+                <button onclick="enviarPedidoWhatsApp()" class="w-full bg-green-600 hover:bg-green-700 text-white font-semibold py-3.5 rounded-full shadow-leve transition flex items-center justify-center gap-2 text-xs uppercase tracking-wide">
                     <i class="fa-brands fa-whatsapp text-base"></i> Enviar Pedido via WhatsApp
                 </button>
             </div>
         </div>
     </div>
 
-    <!-- BOTÃO FLUTUANTE DO WHATSAPP -->
-    <a href="https://wa.me/258850701104?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20uma%20encomenda%20ou%20saber%20mais%20sobre%20os%20bolos%20e%20biscoitos." 
-       target="_blank" 
-       rel="noopener noreferrer" 
-       class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-50 bg-green-500 hover:bg-green-600 text-white p-3.5 md:px-5 md:py-3 rounded-full shadow-md transition-all duration-300 flex items-center gap-2 group hover:scale-105 border-2 border-white"
+    <!-- =====================================================================
+         BOTÃO FLUTUANTE DO WHATSAPP (canto inferior direito)
+         ===================================================================== -->
+    <a data-link="whatsapp" data-wa-msg="Olá! Gostaria de fazer uma encomenda ou saber mais sobre os bolos e biscoitos."
+       target="_blank"
+       rel="noopener noreferrer"
+       class="fixed bottom-20 right-4 md:bottom-6 md:right-6 z-40 bg-green-500 hover:bg-green-600 text-white p-3.5 md:px-5 md:py-3 rounded-full shadow-md transition-all duration-300 flex items-center gap-2 group hover:scale-105 border-2 border-white"
        aria-label="Atendimento WhatsApp">
-        <i class="fa-brands fa-whatsapp text-2xl"></i>
+        <i class="fa-brands fa-whatsapp text-xl sm:text-2xl"></i>
         <span class="hidden md:inline font-semibold text-xs uppercase tracking-wider">Fazer Encomenda</span>
     </a>
 
-    <!-- BARRA DE MENU FLUTUANTE MOBILE -->
-    <nav class="fixed bottom-3 left-4 right-4 z-40 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-gray-200/60 p-1.5 md:hidden">
+    <!-- =====================================================================
+         BARRA DE MENU FLUTUANTE (só no telemóvel)
+         ===================================================================== -->
+    <nav class="fixed bottom-3 left-3 right-3 z-40 bg-white/95 backdrop-blur-md rounded-2xl shadow-md border border-gray-200/60 p-1.5 md:hidden" aria-label="Menu móvel">
         <div class="flex justify-around items-center">
             <a href="#inicio" class="flex flex-col items-center py-1 px-2 text-gray-500 hover:text-belabolos transition text-center">
                 <i class="fa-solid fa-house text-sm"></i>
                 <span class="text-[10px] font-medium mt-0.5">Início</span>
             </a>
-            <a href="#kits" class="flex flex-col items-center py-1 px-2 text-belabolos font-bold transition text-center">
-                <i class="fa-solid fa-gift text-sm"></i>
-                <span class="text-[10px] font-medium mt-0.5">Kits</span>
-            </a>
-            <a href="#cardapio" class="flex flex-col items-center py-1 px-2 text-gray-500 hover:text-belabolos transition text-center">
-                <i class="fa-solid fa-list text-sm"></i>
+            <a href="#cardapio" class="flex flex-col items-center py-1 px-2 text-belabolos font-bold transition text-center">
+                <i class="fa-solid fa-cake-candles text-sm"></i>
                 <span class="text-[10px] font-medium mt-0.5">Menu</span>
+            </a>
+            <a href="#precos" class="flex flex-col items-center py-1 px-2 text-gray-500 hover:text-belabolos transition text-center">
+                <i class="fa-solid fa-tags text-sm"></i>
+                <span class="text-[10px] font-medium mt-0.5">Preços</span>
+            </a>
+            <a href="#regras" class="flex flex-col items-center py-1 px-2 text-gray-500 hover:text-belabolos transition text-center">
+                <i class="fa-solid fa-list-check text-sm"></i>
+                <span class="text-[10px] font-medium mt-0.5">Regras</span>
             </a>
             <button onclick="toggleCarrinho()" class="relative flex flex-col items-center py-1 px-2 text-belabolos font-bold transition text-center">
                 <i class="fa-solid fa-bag-shopping text-sm"></i>
@@ -480,114 +705,488 @@
         </div>
     </nav>
 
-    <!-- FOOTER CLEAN -->
-    <footer id="contacto" class="bg-white text-gray-600 pt-12 pb-20 md:pb-8 border-t border-gray-100">
+    <!-- =====================================================================
+         RODAPÉ
+         ===================================================================== -->
+    <footer id="contacto" class="bg-white text-gray-600 pt-12 pb-24 md:pb-8 border-t border-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
             <div class="space-y-3 flex flex-col items-center md:items-start">
                 <div class="flex items-center gap-3">
-                    <img src="imagens/logo.png" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Logo Rodapé" class="h-10 w-10 object-cover rounded-full border border-belabolos-border p-0.5">
+                    <img src="img/logo.jpeg" onerror="this.onerror=null; this.src='https://via.placeholder.com/150x150/D91B5C/FFFFFF?text=BB';" alt="Logo Bela Bolos" class="h-10 w-10 object-cover rounded-full border border-belabolos-border p-0.5">
                     <h3 class="text-base font-bold text-gray-900 uppercase">Bela Bolos - Cake Designer</h3>
                 </div>
                 <p class="text-gray-500 text-xs leading-relaxed">Doçura que encanta! Cada mordida, um momento especial. 🎂✨</p>
             </div>
-            
+
             <div class="space-y-2 text-xs">
                 <h4 class="font-bold uppercase text-gray-900 tracking-wider mb-2">Contactos & Redes</h4>
-                <p><i class="fa-solid fa-phone mr-2 text-belabolos"></i> +258 85 070 1104</p>
-                <p><i class="fa-brands fa-whatsapp mr-2 text-belabolos"></i> +258 85 070 1104</p>
-                <p><i class="fa-brands fa-instagram mr-2 text-belabolos"></i> @bela.bolos</p>
+                <p><i class="fa-solid fa-location-dot mr-2 text-belabolos"></i> <span data-cfg="morada"></span></p>
+                <p><i class="fa-solid fa-phone mr-2 text-belabolos"></i> <span data-cfg="telefoneVisivel"></span></p>
+                <p><i class="fa-brands fa-whatsapp mr-2 text-belabolos"></i> <span data-cfg="telefoneVisivel"></span></p>
+                <p><i class="fa-brands fa-instagram mr-2 text-belabolos"></i> <span data-cfg="instagramArroba"></span></p>
             </div>
 
             <div class="space-y-2 text-xs">
-                <h4 class="font-bold uppercase text-gray-900 tracking-wider mb-2">Encomendas & Atendimento</h4>
-                <p class="text-gray-500">Biscoitos Artesanais e Bolos Personalizados</p>
-                <p class="font-semibold text-gray-800">Segunda a Sábado</p>
+                <h4 class="font-bold uppercase text-gray-900 tracking-wider mb-2">Encomendas & Levantamento</h4>
+                <p class="text-gray-500">Bolos Personalizados, Biscoitos Artesanais e Doces</p>
+                <p class="font-semibold text-gray-800">Segunda a Sábado, até às <span data-cfg="horaLimiteLevantamento"></span></p>
+                <p class="text-gray-500">Domingos: não aceitamos encomendas; levantamentos só até às <span data-cfg="horaLimiteDomingo"></span>, mediante acordo.</p>
             </div>
         </div>
 
         <hr class="border-gray-100 my-8 max-w-7xl mx-auto">
-        <div class="text-center text-xs text-gray-400">&copy; 2026 Bela Bolos (@bela.bolos) - Todos os direitos reservados.</div>
+        <div class="text-center text-xs text-gray-400">&copy; <span id="ano-atual">2026</span> Bela Bolos (@bela.bolos) - Todos os direitos reservados.</div>
     </footer>
 
-    <!-- SCRIPTS JS -->
+
+    <!-- =====================================================================
+         ======================  SCRIPTS (JAVASCRIPT)  =======================
+         ===================================================================== -->
     <script>
-        // PRODUTOS ATUALIZADOS PARA O PERFIL BELA BOLOS
+        /* ===================================================================
+           1) CONFIGURAÇÃO DO NEGÓCIO
+           Altere aqui os dados da Bela Bolos; o site actualiza-se sozinho
+           (os elementos com data-cfg="..." no HTML são preenchidos por
+           aplicarConfiguracao()).
+           =================================================================== */
+        const CONFIG = {
+            nomeNegocio: "Bela Bolos",
+
+            // WhatsApp: formato internacional, SÓ números (258 = Moçambique)
+            telefoneWa: "258850701104",
+            telefoneVisivel: "+258 85 070 1104",
+
+            // Pagamentos
+            mpesaNumero: "85 070 1104",
+            mpesaTitular: "Bela Bolos",
+            bancoNome: "Standard Bank",
+            bancoConta: "1132127381008",
+            bancoTitulares: "Belquice Mussa e Antonio Mussa",
+
+            // Morada para levantamento (não há entregas)
+            morada: "Rua Anabela Cossa, casa nº 148, Belo Horizonte",
+
+            // Instagram (sem o @)
+            instagramUser: "bela.bolos",
+
+            // Regras de encomenda (da tabela de preços oficial)
+            diasAntecedencia: 4,          // encomendas só com 4 dias de antecedência
+            diasCancelamento: 3,          // cancelamentos só com 3 dias de antecedência
+            sinalPercentual: 50,          // pagamento adiantado de 50%
+            precoPapelAcucar: 500,        // acréscimo para bolos com folha de papel de açúcar (MT)
+            horaLimiteLevantamento: "18:00",   // Segunda a Sábado
+            horaLimiteDomingo: "11:00"         // Domingo (só levantamento, mediante acordo)
+        };
+
+        /* ===================================================================
+           2) CATEGORIAS DO MENU
+           A chave (ex.: "gelados") é usada em cada produto, no campo categoria.
+           =================================================================== */
+        const CATEGORIAS = {
+            classicos:      "Bolos Clássicos",
+            massa_folhada:  "Massa Folhada",
+            gelados:        "Bolos Gelados",
+            especiais:      "Especiais",
+            buraco:         "Bolos de Buraco",
+            altos:          "Bolos Altos",
+            biscoitos:      "Biscoitos & Doces"
+        };
+
+        /* ===================================================================
+           3) PRODUTOS E PREÇOS  (fonte única: menu, tabela de preços,
+              carrinho e calculadora usam esta lista)
+           =================================================================== */
+
+        // Cria as opções de tamanho a partir da tabela de preços
+        function tam(pequeno, medio, grande) {
+            const lista = [];
+            if (pequeno != null) lista.push({ nome: "Pequeno", preco: pequeno });
+            if (medio   != null) lista.push({ nome: "Médio",   preco: medio });
+            if (grande  != null) lista.push({ nome: "Grande",  preco: grande });
+            return lista;
+        }
+        // Produto do tipo bolo (aceita papel de açúcar)
+        function bolo(p) { return Object.assign({ papelAcucar: true, opcoes: [], imagens: [] }, p); }
+        // Produto do tipo biscoito/doce (não aceita papel de açúcar)
+        function doce(p)  { return Object.assign({ papelAcucar: false, opcoes: [], imagens: [] }, p); }
+
         const produtosBelaBolos = [
-            {
-                id: 1,
+
+            /* ---------------- BOLOS CLÁSSICOS ---------------- */
+            bolo({
+                id: 1, categoria: "classicos",
+                nome: "Bolo de Maracujá, Caramelo, Formigueiro, Mármore ou Laranja",
+                descricao: "Os sabores clássicos da casa, fofos e caseiros. Clique em opções para escolher o tamanho e o sabor.",
+                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg", "img/bolos/4.jpeg"], ilustrativa: true,
+                sabores: ["Maracujá", "Caramelo", "Formigueiro", "Mármore", "Laranja"],
+                opcoes: tam(2000, 3000, 3800)
+            }),
+            bolo({
+                id: 2, categoria: "classicos",
+                nome: "Bolo de Tabuleiro Baixo com Cobertura",
+                descricao: "Bolo de tabuleiro com cobertura, ideal para partilhar. Clique em opções para ver detalhes.",
+                imagens: ["img/bolos/4.jpeg", "img/bolos/2.jpeg"], ilustrativa: true,
+                opcoes: [{ nome: "Tamanho único", preco: 2000 }]
+            }),
+            bolo({
+                id: 3, categoria: "classicos",
+                nome: "Bolo de Chocolate",
+                descricao: "Para os amantes de chocolate: massa húmida e recheio cremoso. Clique em opções para escolher o tamanho.",
+                imagens: ["img/bolos/19.jpeg", "img/bolos/8.jpeg"],
+                opcoes: tam(2500, 3500, 4200)
+            }),
+            bolo({
+                id: 4, categoria: "classicos",
+                nome: "Bolo de 2 Massas Diferentes (sem Massa Folhada)",
+                descricao: "Duas massas à escolha no mesmo bolo. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg"], ilustrativa: true,
+                opcoes: tam(2500, 3800, 4200)
+            }),
+            bolo({
+                id: 5, categoria: "classicos",
+                nome: "Bolo de Frutas de Tabuleiro Baixo",
+                descricao: "Tabuleiro decorado com frutas e chantilly. Clique em opções para encomendar.",
+                imagens: ["img/bolos/12.jpeg", "img/bolos/9.jpeg"],
+                opcoes: [{ nome: "Tamanho único", preco: 4500 }]
+            }),
+
+            /* ---------------- MASSA FOLHADA ---------------- */
+            bolo({
+                id: 6, categoria: "massa_folhada",
+                nome: "Bolo com Massa Folhada",
+                descricao: "Camadas crocantes de massa folhada com recheio e cobertura. Clique em opções para escolher o tamanho.",
+                imagens: ["img/bolos/1.jpeg", "img/bolos/7.jpeg"],
+                opcoes: tam(2500, 3500, 4500)
+            }),
+            bolo({
+                id: 7, categoria: "massa_folhada",
+                nome: "Bolo de 2 Massas Diferentes com Massa Folhada",
+                descricao: "Duas massas à escolha com o toque crocante da massa folhada. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/7.jpeg", "img/bolos/1.jpeg"], ilustrativa: true,
+                opcoes: tam(2800, 3800, 4800)
+            }),
+            bolo({
+                id: 8, categoria: "massa_folhada",
+                nome: "Bolo de Chocolate com Massa Folhada",
+                descricao: "Chocolate intenso combinado com massa folhada crocante. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/19.jpeg", "img/bolos/7.jpeg"], ilustrativa: true,
+                opcoes: tam(2800, 3800, 4800)
+            }),
+            bolo({
+                id: 9, categoria: "massa_folhada",
+                nome: "Bolo de Mil Folhas",
+                descricao: "O clássico mil folhas: camadas finas e crocantes com creme. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/1.jpeg", "img/bolos/7.jpeg"], ilustrativa: true,
+                opcoes: tam(2800, 3800, 4500)
+            }),
+
+            /* ---------------- BOLOS GELADOS ---------------- */
+            bolo({
+                id: 10, categoria: "gelados",
+                nome: "Bolo Gelado sem Palitos de Champanhe",
+                descricao: "Fresco e cremoso, com cobertura de fruta e gelatina. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/6.jpeg", "img/bolos/18.jpeg"], ilustrativa: true,
+                opcoes: tam(2800, 3800, 4500)
+            }),
+            bolo({
+                id: 11, categoria: "gelados",
+                nome: "Bolo Gelado com Palitos de Champanhe",
+                descricao: "Rodeado de palitos de champanhe, com frutas e laço decorativo. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/9.jpeg", "img/bolos/6.jpeg"],
+                opcoes: tam(3000, 4000, 5200)
+            }),
+
+            /* ---------------- ESPECIAIS ---------------- */
+            bolo({
+                id: 12, categoria: "especiais",
+                nome: "Bolo de Kit Kat (Chocolate)",
+                descricao: "Coberto com chocolate e rodeado de barras Kit Kat. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/8.jpeg", "img/bolos/19.jpeg"],
+                opcoes: tam(4000, 5200, 6000)
+            }),
+            bolo({
+                id: 13, categoria: "especiais",
+                nome: "Bolo Red Velvet",
+                descricao: "A clássica massa vermelha aveludada com creme suave. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/2.jpeg", "img/bolos/16.jpeg"], ilustrativa: true,
+                opcoes: tam(2800, 3800, 4800)
+            }),
+            bolo({
+                id: 14, categoria: "especiais",
+                nome: "Bolo Brigadeiro",
+                descricao: "Massa fofa com recheio e cobertura de brigadeiro. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/19.jpeg", "img/bolos/8.jpeg"], ilustrativa: true,
+                opcoes: tam(2000, 2800, 3800)
+            }),
+
+            /* ---------------- BOLOS DE BURACO ---------------- */
+            bolo({
+                id: 15, categoria: "buraco",
+                nome: "Bolo Simples de Buraco (sem Cobertura)",
+                descricao: "Bolo caseiro em forma de coroa, perfeito para o chá da tarde. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/13.jpeg", "img/bolos/16.jpeg"],
+                opcoes: tam(800, 1200, 1500)
+            }),
+            bolo({
+                id: 16, categoria: "buraco",
+                nome: "Bolo Simples de Buraco (com Cobertura)",
+                descricao: "O mesmo bolo caseiro com uma deliciosa cobertura. Clique em opções para ver os tamanhos.",
+                imagens: ["img/bolos/11.jpeg", "img/bolos/15.jpeg"],
+                opcoes: tam(1000, 1400, 1700)
+            }),
+
+            /* ---------------- BOLOS ALTOS (sob consulta) ---------------- */
+            bolo({
+                id: 17, categoria: "altos",
+                nome: "Bolos Altos (Cilindro)",
+                descricao: "Bolos altos decorados para casamentos, bodas e grandes celebrações. O preço varia consoante o modelo e o tamanho.",
+                imagens: ["img/bolos/5.jpeg", "img/bolos/10.jpeg", "img/bolos/14.jpeg", "img/bolos/17.jpeg"],
+                sobConsulta: true
+            }),
+
+            /* ---------------- BISCOITOS & DOCES ---------------- */
+            doce({
+                id: 18, categoria: "biscoitos",
                 nome: "Biscoitos Artesanais Sortidos",
-                categoria: "biscoitos",
-                descricao: "Uma deliciosa variedade de sabores de biscoitos artesanais feitos com amor e ingredientes selecionados para todos os momentos!",
-                imagens: ["imagens/combosalgados.jpeg", "imagens/mesadoces.jpeg"],
+                descricao: "Uma variedade deliciosa de biscoitos artesanais feitos à mão, com ingredientes selecionados. Preço: 900 MT/kg.",
+                imagens: ["img/docinho/7.jpeg", "img/docinho/3.jpeg", "img/docinho/11.jpeg", "img/docinho/8.jpeg", "img/docinho/4.jpeg"],
+                sufixoPreco: "/kg",
+                opcoes: [{ nome: "1 KG de Biscoitos Sortidos", preco: 900 }]
+            }),
+            doce({
+                id: 19, categoria: "biscoitos",
+                nome: "Biscoitos Específicos (Light, Sem Glúten e Sem Açúcar)",
+                descricao: "Biscoitos específicos light, sem glúten e sem açúcar. Preço: 1.200 MT/kg.",
+                imagens: ["img/docinho/10.jpeg", "img/docinho/5.jpeg"], ilustrativa: true,
+                sufixoPreco: "/kg",
+                opcoes: [{ nome: "1 KG de Biscoitos Específicos (Light, Sem Glúten e Sem Açúcar)", preco: 1200 }]
+            }),
+            doce({
+                id: 20, categoria: "biscoitos",
+                nome: "Biscoitos de Buraco",
+                descricao: "Começam de 1.000 MT no tamanho médio, os grandes são 1.500 MT e com cobertura são mais 300 MT.",
+                imagens: ["img/docinho/6.jpeg", "img/docinho/7.jpeg"],
                 opcoes: [
-                    { nome: "500g de Biscoitos Sortidos", preco: 400 },
-                    { nome: "1 KG de Biscoitos Sortidos", preco: 800 }
+                    { nome: "Médio",                preco: 1000 },
+                    { nome: "Médio com cobertura",  preco: 1300 },
+                    { nome: "Grande",               preco: 1500 },
+                    { nome: "Grande com cobertura", preco: 1800 }
                 ]
-            },
-            {
-                id: 2,
-                nome: "Biscoitos Artesanais Específicos",
-                categoria: "biscoitos",
-                descricao: "Sabores especiais feitos para quem aprecia o melhor em cada detalhe. Perfeitos para meiguice e presentes!",
-                imagens: ["imagens/combosalgados.jpeg"],
-                opcoes: [
-                    { nome: "500g de Biscoitos Específicos", preco: 500 },
-                    { nome: "1 KG de Biscoitos Específicos", preco: 1000 }
-                ]
-            },
-            {
-                id: 3,
-                nome: "Bolos Temáticos & Aniversário Infantil",
-                categoria: "bolos_tematicos",
-                descricao: "Bolos personalizados com toppers dos seus personagens e temas favoritos (Stitch, Princesas, Superhero, 15 anos).",
-                imagens: ["imagens/boloaniver.jpeg", "imagens/boloaniver3.jpeg"],
-                opcoes: [
-                    { nome: "Bolo Simples Temático (Pequeno)", preco: 1800 },
-                    { nome: "Bolo Personalizado Médio com Topper", preco: 2500 },
-                    { nome: "Bolo Especial de Aniversário Grande", preco: 3800 }
-                ]
-            },
-            {
-                id: 4,
-                nome: "Bolo de Casamento & Bodas Elegantes",
-                categoria: "casamento_elegante",
-                descricao: "Criações refinadas com trabalho em chantilly e detalhes em flores naturais ou pasta para momentos inesquecíveis.",
-                imagens: ["imagens/boloaniver3.jpeg"],
-                opcoes: [
-                    { nome: "Bolo Elegante 2 Andares", preco: 4200 },
-                    { nome: "Bolo Luxo 3 Andares com Flores", preco: 7000 }
-                ]
-            },
-            {
-                id: 5,
-                nome: "Cupcakes & Caixas Decoradas",
-                categoria: "doces_cupcakes",
-                descricao: "Mimos doces individuais perfeitos para adoçar a sua festa ou presentear quem mais ama.",
-                imagens: ["imagens/mesadoces.jpeg"],
-                opcoes: [
-                    { nome: "Caixa de Cupcakes (6 Unidades)", preco: 600 },
-                    { nome: "Caixa de Cupcakes Decorados (12 Unidades)", preco: 1200 }
-                ]
-            }
+            }),
+            doce({
+                id: 21, categoria: "biscoitos",
+                nome: "Docinhos de Festa (Brigadeiros e Bombons)",
+                descricao: "Docinhos finos para mesa de festa, em caixas decoradas. Peça orçamento com a quantidade e os sabores.",
+                imagens: ["img/docinho/1.jpeg", "img/docinho/2.jpeg"],
+                sobConsulta: true
+            })
         ];
 
-        const fotosKitAniversario = ["imagens/boloaniver.jpeg", "imagens/combosalgados.jpeg", "imagens/mesadoces.jpeg"];
-        let indexKitAtual = 0;
+        /* ===================================================================
+           4) GALERIA (fotos que aparecem na secção "Galeria de Trabalhos")
+           Nota: a foto bolos/3.jpeg (captura de ecrã do Pinterest) NÃO é usada.
+           =================================================================== */
+        const FOTOS_BOLOS  = [1, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19];
+        const FOTOS_DOCES  = [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11];
 
-        let categoriaAtual = 'todos';
-        let indicesImagensAtivas = {};
-        let carrinho = [];
-        let produtoSelecionadoTemp = null;
-        let opcaoSelecionadaTemp = null;
-        let produtoPedidoDiretoTemp = null;
-        let timerSlideshow = null;
-        let ultimoCalculoEvento = null;
+        // Mistura bolos e doces alternadamente para a galeria ficar variada
+        const GALERIA = (function () {
+            const lista = [];
+            const max = Math.max(FOTOS_BOLOS.length, FOTOS_DOCES.length);
+            for (let i = 0; i < max; i++) {
+                if (FOTOS_BOLOS[i] !== undefined) lista.push({ src: `img/bolos/${FOTOS_BOLOS[i]}.jpeg`,  tipo: "bolos", alt: "Bolo Bela Bolos" });
+                if (FOTOS_DOCES[i] !== undefined) lista.push({ src: `img/docinho/${FOTOS_DOCES[i]}.jpeg`, tipo: "doces", alt: "Biscoitos e doces Bela Bolos" });
+            }
+            return lista;
+        })();
 
-        const IMG_FALLBACK = "https://images.unsplash.com/photo-1578985545062-69928b1d9587?w=500&auto=format&fit=crop";
+        /* ===================================================================
+           5) REGRAS DE ENCOMENDA (cartões da secção "Como Encomendar")
+           Os números vêm do CONFIG; para mudar o texto edite abaixo.
+           =================================================================== */
+        const REGRAS = [
+            { icone: "fa-calendar-check", titulo: `Encomende com ${CONFIG.diasAntecedencia} dias de antecedência`,
+              texto: `Todas as encomendas só são aceites quando feitas com ${CONFIG.diasAntecedencia} dias de antecedência.` },
+            { icone: "fa-money-bill-transfer", titulo: `Sinal de ${CONFIG.sinalPercentual}% para confirmar`,
+              texto: `A encomenda só fica confirmada após o pagamento adiantado de ${CONFIG.sinalPercentual}% do valor total.` },
+            { icone: "fa-ban", titulo: "Cancelamentos",
+              texto: `Os cancelamentos só são aceites se efectuados com ${CONFIG.diasCancelamento} dias de antecedência.` },
+            { icone: "fa-circle-check", titulo: "Pagamento total no levantamento",
+              texto: "No acto de levantamento a encomenda deve estar totalmente paga. Não damos crédito." },
+            { icone: "fa-store", titulo: "Levantamento (sem entregas)",
+              texto: `Não fazemos entregas ao domicílio. Levantamentos de Segunda a Sábado, até às ${CONFIG.horaLimiteLevantamento} horas. Os horários deverão ser acordados.` },
+            { icone: "fa-sun", titulo: "Domingos",
+              texto: `Aos domingos não se aceitam encomendas; só levantamentos até às ${CONFIG.horaLimiteDomingo} horas, mediante acordo.` }
+        ];
 
+        /* ===================================================================
+           6) VARIÁVEIS DE ESTADO (guardam o que o cliente está a fazer)
+           =================================================================== */
+        let categoriaAtual = 'todos';        // categoria seleccionada no menu
+        let indicesImagensAtivas = {};       // foto actual de cada cartão {idProduto: indice}
+        let carrinho = [];                   // itens do pedido
+        let contadorCarrinho = 0;            // gera ids únicos para itens do carrinho
+        let produtoSelecionadoTemp = null;   // produto aberto no modal de opções
+        let opcaoSelecionadaTemp = null;     // tamanho escolhido no modal
+        let saborSelecionadoTemp = "";       // sabor escolhido no modal
+        let papelSelecionadoTemp = false;    // papel de açúcar marcado?
+        let produtoPedidoDiretoTemp = null;  // produto do modal de pedido direto
+        let timerSlideshow = null;           // temporizador das fotos automáticas
+        let ultimoCalculoEvento = null;      // resultado da calculadora
+
+        let galeriaFiltro = 'todos';         // filtro da galeria
+        let galeriaVisiveis = 12;            // quantas fotos mostrar na galeria
+        let listaZoomAtual = null;           // lista de fotos navegáveis no lightbox
+        let indiceZoomAtual = 0;             // posição no lightbox
+
+        // Imagem usada quando uma foto falha ou o produto ainda não tem foto
+        const IMG_FALLBACK = "img/logo.jpeg";
+
+        /* ===================================================================
+           7) FUNÇÕES AUXILIARES
+           =================================================================== */
+
+        // Formata um valor em Meticais: 3800 -> "3.800 MT"
+        function formatarMT(valor) {
+            return Number(valor).toLocaleString('de-DE', { maximumFractionDigits: 0 }) + " MT";
+        }
+
+        // Cria o link do WhatsApp (com mensagem opcional)
+        function linkWhatsApp(mensagem) {
+            const base = `https://wa.me/${CONFIG.telefoneWa}`;
+            return mensagem ? `${base}?text=${encodeURIComponent(mensagem)}` : base;
+        }
+
+        // Preenche no HTML tudo o que depende do CONFIG
+        function aplicarConfiguracao() {
+            document.querySelectorAll('[data-cfg]').forEach(el => {
+                const chave = el.getAttribute('data-cfg');
+                if (chave === 'instagramArroba') el.textContent = '@' + CONFIG.instagramUser;
+                else if (CONFIG[chave] !== undefined) el.textContent = CONFIG[chave];
+            });
+            document.querySelectorAll('[data-link]').forEach(el => {
+                const tipo = el.getAttribute('data-link');
+                if (tipo === 'whatsapp')  el.href = linkWhatsApp(el.getAttribute('data-wa-msg'));
+                if (tipo === 'instagram') el.href = `https://instagram.com/${CONFIG.instagramUser}`;
+                if (tipo === 'mapa')      el.href = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(CONFIG.morada + ', Moçambique')}`;
+            });
+            document.querySelectorAll('[data-aviso-levantamento]').forEach(el => {
+                el.textContent = `Encomendas com ${CONFIG.diasAntecedencia} dias de antecedência. Levantamento de Segunda a Sábado até às ${CONFIG.horaLimiteLevantamento}. ` +
+                                 `Domingo só até às ${CONFIG.horaLimiteDomingo}, mediante acordo. Sem entregas ao domicílio.`;
+            });
+            const notaPapel = document.getElementById('nota-papel');
+            if (notaPapel) notaPapel.textContent = formatarMT(CONFIG.precoPapelAcucar);
+            document.getElementById('ano-atual').textContent = new Date().getFullYear();
+        }
+
+        // Preço mais baixo de um produto (para mostrar "A partir de")
+        function precoMinimo(p) {
+            return Math.min(...p.opcoes.map(o => o.preco));
+        }
+
+        // Texto de preço mostrado no cartão do produto
+        function textoPreco(p) {
+            if (p.sobConsulta || !p.opcoes || p.opcoes.length === 0) return "Sob consulta";
+            const sufixo = p.sufixoPreco || "";
+            if (p.opcoes.length > 1) return `A partir de ${formatarMT(precoMinimo(p))}${sufixo}`;
+            return `${formatarMT(p.opcoes[0].preco)}${sufixo}`;
+        }
+
+        // Bloqueia o scroll da página quando há um modal aberto
+        function atualizarBloqueioScroll() {
+            const abertos = ['modalPedidoDireto', 'modalOpcoes', 'carrinho-modal', 'modalZoom']
+                .some(id => !document.getElementById(id).classList.contains('hidden'));
+            document.body.classList.toggle('overflow-hidden', abertos);
+        }
+
+        // Copia texto (número M-Pesa / conta bancária) e mostra confirmação no botão
+        function copiarTexto(texto, botao) {
+            const original = botao.innerHTML;
+            const feito = () => {
+                botao.innerHTML = '<i class="fa-solid fa-check mr-1"></i>Copiado!';
+                setTimeout(() => botao.innerHTML = original, 1600);
+            };
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(texto).then(feito).catch(() => copiaAlternativa(texto, feito));
+            } else {
+                copiaAlternativa(texto, feito);
+            }
+        }
+        function copiaAlternativa(texto, aoTerminar) {
+            const t = document.createElement('textarea');
+            t.value = texto; t.style.position = 'fixed'; t.style.opacity = '0';
+            document.body.appendChild(t); t.select();
+            try { document.execCommand('copy'); aoTerminar(); } catch (e) { /* sem acção */ }
+            document.body.removeChild(t);
+        }
+
+        /* ---------- Datas de levantamento ---------- */
+
+        function dataMinimaISO() {
+            const d = new Date();
+            d.setDate(d.getDate() + CONFIG.diasAntecedencia);
+            const mes = String(d.getMonth() + 1).padStart(2, '0');
+            const dia = String(d.getDate()).padStart(2, '0');
+            return `${d.getFullYear()}-${mes}-${dia}`;
+        }
+
+        function definirDatasMinimas() {
+            const min = dataMinimaISO();
+            document.querySelectorAll('.campo-data').forEach(c => c.min = min);
+        }
+
+        function validarLevantamento(dataStr, horaStr) {
+            if (!dataStr || !horaStr) return "Por favor, preencha a data e a hora de levantamento.";
+
+            const escolhida = new Date(dataStr + 'T00:00:00');
+            const minima = new Date(dataMinimaISO() + 'T00:00:00');
+            if (isNaN(escolhida.getTime())) return "Data inválida.";
+            if (escolhida < minima) {
+                return `As encomendas devem ser feitas com ${CONFIG.diasAntecedencia} dias de antecedência. Escolha uma data a partir de ${minima.toLocaleDateString('pt-PT')}.`;
+            }
+
+            const eDomingo = escolhida.getDay() === 0;
+            const limite = eDomingo ? CONFIG.horaLimiteDomingo : CONFIG.horaLimiteLevantamento;
+            if (horaStr > limite) {
+                return eDomingo
+                    ? `Ao domingo os levantamentos são só até às ${limite} (mediante acordo).`
+                    : `Os levantamentos são feitos até às ${limite}. Escolha uma hora anterior.`;
+            }
+            return "";
+        }
+
+        function dataParaTexto(dataStr) {
+            const [a, m, d] = dataStr.split('-');
+            const dia = new Date(dataStr + 'T00:00:00').getDay();
+            const nomes = ['Domingo', 'Segunda', 'Terça', 'Quarta', 'Quinta', 'Sexta', 'Sábado'];
+            return `${d}/${m}/${a} (${nomes[dia]})`;
+        }
+
+        /* ===================================================================
+           8) ARRANQUE DA PÁGINA
+           =================================================================== */
         document.addEventListener("DOMContentLoaded", () => {
+            aplicarConfiguracao();
+            definirDatasMinimas();
+            renderizarCategorias();
             renderizarProdutos(produtosBelaBolos);
+            renderizarTabelaPrecos();
+            renderizarGaleria();
+            renderizarRegras();
+            atualizarCarrinho();
             iniciarSlideshowAutomatico();
+        });
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                fecharZoom(); fecharModalOpcoes(); fecharModalPedidoDireto();
+                const c = document.getElementById('carrinho-modal');
+                if (!c.classList.contains('hidden')) toggleCarrinho();
+            }
+            if (!document.getElementById('modalZoom').classList.contains('hidden') && listaZoomAtual) {
+                if (e.key === 'ArrowLeft') navegarZoom(-1);
+                if (e.key === 'ArrowRight') navegarZoom(1);
+            }
         });
 
         function tratarErroImagem(imgElement) {
@@ -595,17 +1194,46 @@
             imgElement.src = IMG_FALLBACK;
         }
 
-        function abrirZoom(src) {
-            const modal = document.getElementById('modalZoom');
-            const img = document.getElementById('imgModalZoom');
-            img.src = src;
-            modal.classList.remove('hidden');
+        /* ===================================================================
+           9) LIGHTBOX (foto ampliada)
+           =================================================================== */
+        function abrirZoom(src, lista = null, indice = 0) {
+            listaZoomAtual = lista;
+            indiceZoomAtual = indice;
+            document.getElementById('imgModalZoom').src = src;
+            document.getElementById('modalZoom').classList.remove('hidden');
+            atualizarControlosZoom();
+            atualizarBloqueioScroll();
+        }
+
+        function atualizarControlosZoom() {
+            const temLista = Array.isArray(listaZoomAtual) && listaZoomAtual.length > 1;
+            ['zoomPrev', 'zoomNext'].forEach(id => {
+                const el = document.getElementById(id);
+                el.classList.toggle('hidden', !temLista);
+                el.classList.toggle('flex', temLista);
+            });
+            const cont = document.getElementById('zoomContador');
+            cont.classList.toggle('hidden', !temLista);
+            if (temLista) cont.textContent = `${indiceZoomAtual + 1} / ${listaZoomAtual.length}`;
+        }
+
+        function navegarZoom(direcao) {
+            if (!listaZoomAtual || listaZoomAtual.length === 0) return;
+            indiceZoomAtual = (indiceZoomAtual + direcao + listaZoomAtual.length) % listaZoomAtual.length;
+            document.getElementById('imgModalZoom').src = listaZoomAtual[indiceZoomAtual].src;
+            atualizarControlosZoom();
         }
 
         function fecharZoom() {
             document.getElementById('modalZoom').classList.add('hidden');
+            listaZoomAtual = null;
+            atualizarBloqueioScroll();
         }
 
+        /* ===================================================================
+           10) SLIDESHOW AUTOMÁTICO (cartões de produto)
+           =================================================================== */
         function iniciarSlideshowAutomatico() {
             if (timerSlideshow) clearInterval(timerSlideshow);
             timerSlideshow = setInterval(() => {
@@ -614,25 +1242,19 @@
                         mudarFotoCard(produto.id, 1, false);
                     }
                 });
-                mudarFotoKit(1, false);
             }, 3500);
         }
 
-        function mudarFotoKit(direcao, interacaoManual = true) {
-            const imgKit = document.getElementById('img-kit-aniversario');
-            if (!imgKit) return;
-
-            indexKitAtual += direcao;
-            if (indexKitAtual >= fotosKitAniversario.length) indexKitAtual = 0;
-            if (indexKitAtual < 0) indexKitAtual = fotosKitAniversario.length - 1;
-
-            imgKit.style.opacity = '0.3';
-            setTimeout(() => {
-                imgKit.src = fotosKitAniversario[indexKitAtual];
-                imgKit.style.opacity = '1';
-            }, 150);
-
-            if (interacaoManual) iniciarSlideshowAutomatico();
+        /* ===================================================================
+           11) MENU: CATEGORIAS + CARTÕES DE PRODUTOS
+           =================================================================== */
+        function renderizarCategorias() {
+            const c = document.getElementById('container-categorias');
+            let html = `<button onclick="filtrarCategoria('todos', this)" class="btn-cat shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold bg-belabolos text-white text-xs sm:text-sm transition shadow-leve">Todos</button>`;
+            Object.entries(CATEGORIAS).forEach(([chave, rotulo]) => {
+                html += `<button onclick="filtrarCategoria('${chave}', this)" class="btn-cat shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition">${rotulo}</button>`;
+            });
+            c.innerHTML = html;
         }
 
         function renderizarProdutos(lista) {
@@ -640,24 +1262,19 @@
             container.innerHTML = "";
 
             if (!lista || lista.length === 0) {
-                container.innerHTML = `<p class="col-span-full text-center text-gray-400 italic py-12 text-sm">Nenhum produto encontrado nesta categoria.</p>`;
+                container.innerHTML = `<p class="col-span-full text-center text-gray-400 italic py-12 text-sm">Nenhum produto encontrado.</p>`;
                 return;
             }
 
             lista.forEach(p => {
-                const fotosArray = p.imagens && p.imagens.length > 0 ? p.imagens : [IMG_FALLBACK];
+                const semFoto = !p.imagens || p.imagens.length === 0;
+                const fotosArray = semFoto ? [IMG_FALLBACK] : p.imagens;
                 const pId = p.id;
                 if (indicesImagensAtivas[pId] === undefined) indicesImagensAtivas[pId] = 0;
+                if (indicesImagensAtivas[pId] >= fotosArray.length) indicesImagensAtivas[pId] = 0;
 
-                let precoExibicao = "";
-                if (p.precoBase) {
-                    precoExibicao = `${parseFloat(p.precoBase).toLocaleString('pt-MZ')} MZN`;
-                } else if (p.opcoes && p.opcoes.length > 0) {
-                    const menorPreco = Math.min(...p.opcoes.map(o => o.preco));
-                    precoExibicao = `A partir de ${menorPreco.toLocaleString('pt-MZ')} MZN`;
-                }
-
-                let catBadgeText = p.categoria.replace('_', ' ').toUpperCase();
+                const precoExibicao = textoPreco(p);
+                const catBadgeText = CATEGORIAS[p.categoria] || p.categoria;
 
                 let dotsHtml = "";
                 if (fotosArray.length > 1) {
@@ -672,44 +1289,50 @@
                 let navBtnsHtml = "";
                 if (fotosArray.length > 1) {
                     navBtnsHtml = `
-                        <button onclick="event.stopPropagation(); mudarFotoCard(${pId}, -1, true)" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-7 h-7 rounded-full flex items-center justify-center transition shadow-xs opacity-0 group-hover:opacity-100 z-10">
+                        <button onclick="event.stopPropagation(); mudarFotoCard(${pId}, -1, true)" aria-label="Foto anterior" class="absolute left-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-7 h-7 rounded-full flex items-center justify-center transition shadow-leve md:opacity-0 md:group-hover:opacity-100 z-10">
                             <i class="fa-solid fa-chevron-left text-[10px]"></i>
                         </button>
-                        <button onclick="event.stopPropagation(); mudarFotoCard(${pId}, 1, true)" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-7 h-7 rounded-full flex items-center justify-center transition shadow-xs opacity-0 group-hover:opacity-100 z-10">
+                        <button onclick="event.stopPropagation(); mudarFotoCard(${pId}, 1, true)" aria-label="Foto seguinte" class="absolute right-2 top-1/2 -translate-y-1/2 bg-white/80 hover:bg-white text-gray-800 w-7 h-7 rounded-full flex items-center justify-center transition shadow-leve md:opacity-0 md:group-hover:opacity-100 z-10">
                             <i class="fa-solid fa-chevron-right text-[10px]"></i>
-                        </button>
-                    `;
+                        </button>`;
                 }
 
+                let avisoFoto = "";
+                if (semFoto) avisoFoto = `<span class="absolute bottom-3 left-3 bg-white/90 text-gray-500 text-[10px] px-2.5 py-1 rounded-full z-10 border border-gray-100">Foto em breve</span>`;
+                else if (p.ilustrativa) avisoFoto = `<span class="absolute bottom-3 left-3 bg-black/45 text-white text-[10px] px-2.5 py-1 rounded-full z-10">Foto ilustrativa</span>`;
+                if (fotosArray.length > 1) avisoFoto = avisoFoto.replace('bottom-3', 'bottom-7');
+
+                const botaoHtml = (p.sobConsulta || p.opcoes.length === 0)
+                    ? `<button onclick="pedirOrcamento(${p.id})" class="bg-belabolos hover:bg-belabolos-dark text-white px-4 py-2.5 rounded-full font-semibold text-[11px] transition duration-300 flex items-center gap-1.5 shadow-leve shrink-0">
+                            <i class="fa-brands fa-whatsapp"></i> Pedir Orçamento
+                       </button>`
+                    : `<button onclick="cliqueBotaoProduto(${p.id})" class="bg-belabolos hover:bg-belabolos-dark text-white px-4 py-2.5 rounded-full font-semibold text-[11px] transition duration-300 flex items-center gap-1.5 shadow-leve shrink-0">
+                            <i class="fa-solid fa-list-ul"></i> Opções
+                       </button>`;
+
                 const card = document.createElement('div');
-                card.className = "bg-white rounded-3xl overflow-hidden shadow-xs hover:shadow-sm border border-gray-100 flex flex-col justify-between transition-all duration-300 group";
+                card.className = "bg-white rounded-3xl overflow-hidden shadow-leve hover:shadow-md border border-gray-100 flex flex-col justify-between transition-all duration-300 group";
 
                 card.innerHTML = `
                     <div>
-                        <div class="relative overflow-hidden aspect-[4/3] bg-belabolos-cream group/img">
-                            <img id="img-slide-${pId}" src="${fotosArray[indicesImagensAtivas[pId]]}" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="${p.nome}" class="img-fade w-full h-full object-cover group-hover:scale-102 cursor-zoom-in">
-                            <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-xs text-belabolos text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-xs border border-belabolos-border/50">${catBadgeText}</span>
+                        <div class="relative overflow-hidden aspect-[4/3] sm:aspect-square bg-belabolos-cream">
+                            <img id="img-slide-${pId}" src="${fotosArray[indicesImagensAtivas[pId]]}" loading="lazy" decoding="async" onerror="tratarErroImagem(this)" onclick="abrirZoom(this.src)" alt="${p.nome}" style="object-position: 50% 35%" class="img-fade w-full h-full ${semFoto ? 'object-contain p-8' : 'object-cover'} cursor-zoom-in">
+                            <span class="absolute top-3 right-3 bg-white/95 backdrop-blur-sm text-belabolos text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider z-10 shadow-leve border border-belabolos-border/50">${catBadgeText}</span>
+                            ${avisoFoto}
                             ${navBtnsHtml}
                             ${dotsHtml}
                         </div>
-                        <div class="p-5 space-y-2">
-                            <h3 class="text-base font-bold text-gray-900 group-hover:text-belabolos transition-colors">${p.nome}</h3>
+                        <div class="p-4 sm:p-5 space-y-2">
+                            <h3 class="text-sm sm:text-base font-bold text-gray-900 group-hover:text-belabolos transition-colors">${p.nome}</h3>
                             <p class="text-gray-500 text-xs leading-relaxed line-clamp-3">${p.descricao}</p>
                         </div>
                     </div>
-                    <div class="p-5 pt-0 flex items-center justify-between mt-2 gap-2">
+                    <div class="p-4 sm:p-5 pt-0 flex items-center justify-between mt-2 gap-2">
                         <div>
                             <span class="text-[10px] text-gray-400 block">Preço</span>
                             <span class="text-xs sm:text-sm font-bold text-belabolos">${precoExibicao}</span>
                         </div>
-                        <div class="flex gap-1.5">
-                            <button onclick="abrirModalPedidoDireto('${p.nome}', '${precoExibicao}')" class="bg-green-600 hover:bg-green-700 text-white px-3 py-2 rounded-full font-semibold text-[11px] transition duration-300 flex items-center gap-1 shadow-xs">
-                                <i class="fa-brands fa-whatsapp"></i> Pedir
-                            </button>
-                            <button onclick="cliqueBotaoProduto(${p.id})" class="bg-belabolos hover:bg-belabolos-dark text-white px-3 py-2 rounded-full font-semibold text-[11px] transition duration-300 flex items-center gap-1 shadow-xs">
-                                <i class="fa-solid fa-cart-plus"></i> +
-                            </button>
-                        </div>
+                        ${botaoHtml}
                     </div>
                 `;
                 container.appendChild(card);
@@ -733,11 +1356,9 @@
             fotos.forEach((_, idx) => {
                 const dot = document.getElementById(`dot-${id}-${idx}`);
                 if (dot) {
-                    if (idx === index) {
-                        dot.className = "h-1.5 rounded-full transition-all duration-300 bg-white w-3";
-                    } else {
-                        dot.className = "h-1.5 rounded-full transition-all duration-300 bg-white/60 w-1.5";
-                    }
+                    dot.className = idx === index
+                        ? "h-1.5 rounded-full transition-all duration-300 bg-white w-3"
+                        : "h-1.5 rounded-full transition-all duration-300 bg-white/60 w-1.5";
                 }
             });
 
@@ -753,9 +1374,9 @@
         function filtrarCategoria(cat, btn) {
             categoriaAtual = cat;
             document.querySelectorAll('.btn-cat').forEach(b => {
-                b.className = "btn-cat shrink-0 px-5 py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition";
+                b.className = "btn-cat shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-medium text-gray-600 hover:text-belabolos hover:bg-belabolos-light text-xs sm:text-sm transition";
             });
-            if (btn) btn.className = "btn-cat shrink-0 px-5 py-2.5 rounded-full font-semibold bg-belabolos text-white text-xs sm:text-sm transition shadow-xs";
+            if (btn) btn.className = "btn-cat shrink-0 px-4 sm:px-5 py-2 sm:py-2.5 rounded-full font-semibold bg-belabolos text-white text-xs sm:text-sm transition shadow-leve";
 
             filtrarProdutos();
         }
@@ -764,31 +1385,145 @@
             const termo = document.getElementById('campo-busca').value.toLowerCase().trim();
             const filtrados = produtosBelaBolos.filter(p => {
                 const bateCategoria = (categoriaAtual === 'todos' || p.categoria === categoriaAtual);
-                const bateTexto = p.nome.toLowerCase().includes(termo) || p.descricao.toLowerCase().includes(termo);
+                const bateTexto = p.nome.toLowerCase().includes(termo)
+                               || p.descricao.toLowerCase().includes(termo)
+                               || (CATEGORIAS[p.categoria] || '').toLowerCase().includes(termo);
                 return bateCategoria && bateTexto;
             });
             renderizarProdutos(filtrados);
         }
 
+        /* ===================================================================
+           12) TABELA DE PREÇOS (gerada a partir da lista de produtos)
+           =================================================================== */
+        function renderizarTabelaPrecos() {
+            const corpo = document.getElementById('corpo-tabela');
+            let html = "";
+            produtosBelaBolos.filter(p => p.categoria !== 'biscoitos').forEach(p => {
+                const celula = (nomeTam) => {
+                    const o = p.opcoes.find(x => x.nome === nomeTam);
+                    return o ? `<td class="px-2 sm:px-4 py-3 text-right font-semibold text-belabolos whitespace-nowrap">${formatarMT(o.preco)}</td>`
+                             : `<td class="px-2 sm:px-4 py-3 text-right text-gray-300">–</td>`;
+                };
+                const aoClicar = (p.sobConsulta || p.opcoes.length === 0) ? `pedirOrcamento(${p.id})` : `cliqueBotaoProduto(${p.id})`;
+                html += `<tr onclick="${aoClicar}" class="hover:bg-belabolos-light/60 cursor-pointer transition">
+                            <td class="px-3 sm:px-4 py-3 font-medium text-gray-800">${p.nome}</td>`;
+                if (p.sobConsulta) {
+                    html += `<td colspan="3" class="px-3 sm:px-4 py-3 text-right italic text-gray-500">Sob consulta (varia com o modelo e tamanho)</td>`;
+                } else if (p.opcoes.length === 1) {
+                    html += `<td colspan="3" class="px-3 sm:px-4 py-3 text-right font-semibold text-belabolos">${p.opcoes[0].nome}: ${formatarMT(p.opcoes[0].preco)}</td>`;
+                } else {
+                    html += celula("Pequeno") + celula("Médio") + celula("Grande");
+                }
+                html += `</tr>`;
+            });
+            corpo.innerHTML = html;
+
+            const corpoDoces = document.getElementById('corpo-tabela-doces');
+            let htmlD = "";
+            produtosBelaBolos.filter(p => p.categoria === 'biscoitos').forEach(p => {
+                let preco;
+                if (p.sobConsulta) preco = "Sob consulta";
+                else if (p.opcoes.length === 1) preco = `${formatarMT(p.opcoes[0].preco)}${p.sufixoPreco || ''}`;
+                else preco = p.opcoes.map(o => `${o.nome}: ${formatarMT(o.preco)}`).join('<br>');
+                const aoClicar = (p.sobConsulta) ? `pedirOrcamento(${p.id})` : `cliqueBotaoProduto(${p.id})`;
+                htmlD += `<tr onclick="${aoClicar}" class="hover:bg-belabolos-light/60 cursor-pointer transition">
+                            <td class="px-3 sm:px-4 py-3 font-medium text-gray-800">${p.nome}</td>
+                            <td class="px-3 sm:px-4 py-3 text-right font-semibold text-belabolos">${preco}</td>
+                          </tr>`;
+            });
+            corpoDoces.innerHTML = htmlD;
+        }
+
+        /* ===================================================================
+           13) GALERIA
+           =================================================================== */
+        function fotosDaGaleria() {
+            return GALERIA.filter(f => galeriaFiltro === 'todos' || f.tipo === galeriaFiltro);
+        }
+
+        function renderizarGaleria() {
+            const todas = fotosDaGaleria();
+            const visiveis = todas.slice(0, galeriaVisiveis);
+            const grelha = document.getElementById('grelha-galeria');
+            grelha.innerHTML = "";
+
+            visiveis.forEach((f, i) => {
+                const div = document.createElement('div');
+                div.className = "relative overflow-hidden rounded-2xl aspect-square bg-white group shadow-leve hover:shadow-md transition cursor-pointer border border-gray-100";
+                div.onclick = () => abrirZoom(f.src, todas, i);
+                div.innerHTML = `
+                    <img src="${f.src}" loading="lazy" decoding="async" onerror="tratarErroImagem(this)" alt="${f.alt}" class="w-full h-full object-cover zoom-hover">
+                    <div class="absolute inset-0 bg-belabolos/20 opacity-0 group-hover:opacity-100 transition flex items-center justify-center">
+                        <i class="fa-solid fa-magnifying-glass-plus text-white text-xl"></i>
+                    </div>`;
+                grelha.appendChild(div);
+            });
+
+            document.getElementById('btn-ver-mais-galeria').classList.toggle('hidden', visiveis.length >= todas.length);
+        }
+
+        function filtrarGaleria(tipo, btn) {
+            galeriaFiltro = tipo;
+            galeriaVisiveis = 12;
+            document.querySelectorAll('.btn-gal').forEach(b => {
+                b.className = "btn-gal px-4 sm:px-5 py-2 rounded-full text-xs font-medium text-gray-600 bg-white border border-gray-200 hover:text-belabolos transition";
+            });
+            if (btn) btn.className = "btn-gal px-4 sm:px-5 py-2 rounded-full text-xs font-semibold bg-belabolos text-white transition";
+            renderizarGaleria();
+        }
+
+        function verMaisGaleria() {
+            galeriaVisiveis += 12;
+            renderizarGaleria();
+        }
+
+        /* ===================================================================
+           14) REGRAS DE ENCOMENDA (desenha os cartões)
+           =================================================================== */
+        function renderizarRegras() {
+            const c = document.getElementById('lista-regras');
+            c.innerHTML = REGRAS.map(r => `
+                <div class="bg-white p-4 sm:p-5 rounded-3xl border border-belabolos-border shadow-leve flex gap-3.5 sm:gap-4 items-start">
+                    <div class="w-10 h-10 sm:w-11 sm:h-11 shrink-0 bg-belabolos-light rounded-full flex items-center justify-center text-belabolos">
+                        <i class="fa-solid ${r.icone}"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-bold text-gray-900 text-xs sm:text-sm mb-1">${r.titulo}</h3>
+                        <p class="text-xs text-gray-500 leading-relaxed">${r.texto}</p>
+                    </div>
+                </div>`).join('');
+        }
+
+        /* ===================================================================
+           15) MODAL DE OPÇÕES (tamanho, sabor, papel de açúcar)
+           =================================================================== */
         function cliqueBotaoProduto(idProduto) {
             const produto = produtosBelaBolos.find(p => p.id === idProduto);
             if (!produto) return;
-
-            if (produto.opcoes && produto.opcoes.length > 0) {
-                abrirModalOpcoes(produto);
+            if (produto.sobConsulta || !produto.opcoes || produto.opcoes.length === 0) {
+                pedirOrcamento(idProduto);
             } else {
-                adicionarAoCarrinhoDireto(produto);
+                abrirModalOpcoes(produto);
             }
+        }
+
+        function pedirOrcamento(idProduto) {
+            const produto = produtosBelaBolos.find(p => p.id === idProduto);
+            if (!produto) return;
+            abrirModalPedidoDireto(produto.nome, "Sob consulta", null);
         }
 
         function abrirModalOpcoes(produto) {
             produtoSelecionadoTemp = produto;
+            saborSelecionadoTemp = produto.sabores && produto.sabores.length ? produto.sabores[0] : "";
+            papelSelecionadoTemp = false;
+
             const modal = document.getElementById('modalOpcoes');
             const titulo = document.getElementById('modalOpcoesTitulo');
             const corpo = document.getElementById('modalOpcoesCorpo');
-            const precoSpan = document.getElementById('modalOpcoesPreco');
 
-            titulo.innerText = `Escolher Opção: ${produto.nome}`;
+            titulo.innerText = produto.nome;
             corpo.innerHTML = "";
 
             produto.opcoes.forEach((opcao, idx) => {
@@ -796,106 +1531,146 @@
                 if (idx === 0) opcaoSelecionadaTemp = opcao;
 
                 const div = document.createElement('label');
-                div.className = "flex items-center justify-between p-3.5 border border-gray-100 rounded-2xl cursor-pointer hover:border-belabolos bg-belabolos-cream/50 transition";
+                div.className = "flex items-center justify-between p-3.5 border border-gray-100 rounded-2xl cursor-pointer hover:border-belabolos bg-belabolos-cream/50 transition gap-2";
                 div.innerHTML = `
                     <div class="flex items-center gap-3">
-                        <input type="radio" name="opcaoProduto" value="${idx}" ${checked} onchange="selecionarOpcaoTemp(${produto.id}, ${idx})" class="accent-belabolos">
-                        <span class="text-sm font-semibold text-gray-800">${opcao.nome}</span>
+                        <input type="radio" name="opcaoProduto" value="${idx}" ${checked} onchange="selecionarOpcaoTemp(${produto.id}, ${idx})" class="accent-belabolos shrink-0">
+                        <span class="text-xs sm:text-sm font-semibold text-gray-800">${opcao.nome}</span>
                     </div>
-                    <span class="text-sm font-bold text-belabolos">${opcao.preco.toLocaleString('pt-MZ')} MZN</span>
+                    <span class="text-xs sm:text-sm font-bold text-belabolos whitespace-nowrap">${formatarMT(opcao.preco)}</span>
                 `;
                 corpo.appendChild(div);
             });
 
-            if (opcaoSelecionadaTemp) {
-                precoSpan.innerText = `${opcaoSelecionadaTemp.preco.toLocaleString('pt-MZ')} MZN`;
+            const blocoSabor = document.getElementById('blocoSabor');
+            const selectSabor = document.getElementById('selectSabor');
+            if (produto.sabores && produto.sabores.length) {
+                selectSabor.innerHTML = produto.sabores.map(s => `<option value="${s}">${s}</option>`).join('');
+                blocoSabor.classList.remove('hidden');
+            } else {
+                blocoSabor.classList.add('hidden');
             }
 
+            const blocoPapel = document.getElementById('blocoPapel');
+            document.getElementById('checkPapel').checked = false;
+            document.getElementById('textoPrecoPapel').textContent = `+ ${formatarMT(CONFIG.precoPapelAcucar)}`;
+            blocoPapel.classList.toggle('hidden', !produto.papelAcucar);
+            blocoPapel.classList.toggle('flex', !!produto.papelAcucar);
+
+            atualizarPrecoModalOpcoes();
             modal.classList.remove('hidden');
+            atualizarBloqueioScroll();
         }
 
         function selecionarOpcaoTemp(idProduto, idxOpcao) {
             const produto = produtosBelaBolos.find(p => p.id === idProduto);
             if (!produto) return;
             opcaoSelecionadaTemp = produto.opcoes[idxOpcao];
-            document.getElementById('modalOpcoesPreco').innerText = `${opcaoSelecionadaTemp.preco.toLocaleString('pt-MZ')} MZN`;
+            atualizarPrecoModalOpcoes();
+        }
+
+        function selecionarSaborTemp(sabor) { saborSelecionadoTemp = sabor; }
+
+        function alternarPapelAcucar(marcado) {
+            papelSelecionadoTemp = marcado;
+            atualizarPrecoModalOpcoes();
+        }
+
+        function obterSelecaoAtual() {
+            if (!produtoSelecionadoTemp || !opcaoSelecionadaTemp) return null;
+            const partes = [opcaoSelecionadaTemp.nome];
+            if (saborSelecionadoTemp) partes.push(saborSelecionadoTemp);
+            if (papelSelecionadoTemp) partes.push("Papel de açúcar");
+            const preco = opcaoSelecionadaTemp.preco + (papelSelecionadoTemp ? CONFIG.precoPapelAcucar : 0);
+            return { produto: produtoSelecionadoTemp, detalhes: partes.join(' · '), preco };
+        }
+
+        function atualizarPrecoModalOpcoes() {
+            const sel = obterSelecaoAtual();
+            document.getElementById('modalOpcoesPreco').innerText = sel ? formatarMT(sel.preco) : "0 MT";
         }
 
         function fecharModalOpcoes() {
             document.getElementById('modalOpcoes').classList.add('hidden');
             produtoSelecionadoTemp = null;
             opcaoSelecionadaTemp = null;
+            saborSelecionadoTemp = "";
+            papelSelecionadoTemp = false;
+            atualizarBloqueioScroll();
         }
 
-        function abrirModalPedidoDireto(nomeProduto, preco) {
-            produtoPedidoDiretoTemp = { nome: nomeProduto, preco: preco };
+        function comprarJaDoModal() {
+            const sel = obterSelecaoAtual();
+            if (!sel) return;
+            abrirModalPedidoDireto(`${sel.produto.nome} (${sel.detalhes})`, formatarMT(sel.preco), sel.preco);
+        }
+
+        /* ===================================================================
+           16) PEDIDO DIRETO (sem carrinho) — envia só este produto por WhatsApp
+           =================================================================== */
+        function abrirModalPedidoDireto(nomeProduto, preco, valorUnitario = null) {
+            produtoPedidoDiretoTemp = { nome: nomeProduto, preco: preco, valor: valorUnitario };
             document.getElementById('diretoNomeProduto').innerText = nomeProduto;
             document.getElementById('diretoPrecoProduto').innerText = preco;
             document.getElementById('modalPedidoDireto').classList.remove('hidden');
-            
-            if (document.getElementById('modalOpcoes')) fecharModalOpcoes();
+
+            fecharModalOpcoes();
+            atualizarBloqueioScroll();
         }
 
         function fecharModalPedidoDireto() {
             document.getElementById('modalPedidoDireto').classList.add('hidden');
             produtoPedidoDiretoTemp = null;
+            atualizarBloqueioScroll();
         }
 
         function confirmarEnviarWhatsAppDireto() {
             if (!produtoPedidoDiretoTemp) return;
 
-            const qtd = document.getElementById('diretoQtd').value || 1;
+            const qtd = parseInt(document.getElementById('diretoQtd').value) || 1;
             const data = document.getElementById('diretoData').value;
-            const local = document.getElementById('diretoLocal').value.trim();
+            const hora = document.getElementById('diretoHora').value;
+            const obs = document.getElementById('diretoObs').value.trim();
 
-            if (!data || !local) {
-                alert("Por favor, preencha a data e o local/bairro de entrega.");
-                return;
-            }
+            const erro = validarLevantamento(data, hora);
+            if (erro) { alert(erro); return; }
 
-            const telefone = "258850701104";
-            let msg = `👋 Olá, Bela Bolos! Gostaria de fazer o seguinte pedido direto:\n\n`;
+            let msg = `👋 Olá, Bela Bolos! Gostaria de fazer o seguinte pedido:\n\n`;
             msg += `🍰 *Produto:* ${produtoPedidoDiretoTemp.nome}\n`;
             msg += `💰 *Preço:* ${produtoPedidoDiretoTemp.preco}\n`;
-            msg += `🔢 *Quantidade:* ${qtd}\n\n`;
-            msg += `📅 *Data Desejada:* ${data}\n`;
-            msg += `📍 *Local de Entrega/Levantamento:* ${local}\n\n`;
-            msg += `💳 *Pagamento M-Pesa:* 85 070 1104 (Bela Bolos)\n\n`;
-            msg += `Aguardando a confirmação da disponibilidade. Obrigado!`;
+            msg += `🔢 *Quantidade:* ${qtd}\n`;
+            if (produtoPedidoDiretoTemp.valor !== null) {
+                const total = produtoPedidoDiretoTemp.valor * qtd;
+                msg += `🧾 *Total:* ${formatarMT(total)}\n`;
+                msg += `💳 *Sinal (${CONFIG.sinalPercentual}%):* ${formatarMT(total * CONFIG.sinalPercentual / 100)}\n`;
+            }
+            msg += `\n📅 *Levantamento:* ${dataParaTexto(data)} às ${hora}\n`;
+            if (obs) msg += `📝 *Observações:* ${obs}\n`;
+            msg += `\nSei que não há entregas ao domicílio e que a encomenda só fica confirmada após o sinal de ${CONFIG.sinalPercentual}%. `;
+            msg += `Aguardo a confirmação da disponibilidade. Obrigado!`;
 
-            window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(linkWhatsApp(msg), '_blank');
             fecharModalPedidoDireto();
         }
 
+        /* ===================================================================
+           17) CARRINHO
+           =================================================================== */
         function confirmarAdicaoCarrinho() {
-            if (!produtoSelecionadoTemp || !opcaoSelecionadaTemp) return;
+            const sel = obterSelecaoAtual();
+            if (!sel) return;
 
-            const item = {
-                idCart: Date.now(),
-                id: produtoSelecionadoTemp.id,
-                nome: produtoSelecionadoTemp.nome,
-                detalhes: opcaoSelecionadaTemp.nome,
-                preco: opcaoSelecionadaTemp.preco,
+            contadorCarrinho++;
+            carrinho.push({
+                idCart: contadorCarrinho,
+                id: sel.produto.id,
+                nome: sel.produto.nome,
+                detalhes: sel.detalhes,
+                preco: sel.preco,
                 qtd: 1
-            };
+            });
 
-            carrinho.push(item);
             fecharModalOpcoes();
-            atualizarCarrinho();
-            toggleCarrinho(true);
-        }
-
-        function adicionarAoCarrinhoDireto(produto) {
-            const item = {
-                idCart: Date.now(),
-                id: produto.id,
-                nome: produto.nome,
-                detalhes: produto.categoria.toUpperCase(),
-                preco: produto.precoBase,
-                qtd: 1
-            };
-
-            carrinho.push(item);
             atualizarCarrinho();
             toggleCarrinho(true);
         }
@@ -928,7 +1703,7 @@
             if (carrinho.length === 0) {
                 container.innerHTML = `<div class="text-center py-12 text-gray-400">
                     <i class="fa-solid fa-bag-shopping text-4xl mb-3 block text-belabolos/30"></i>
-                    <p class="text-xs">Seu carrinho está vazio.</p>
+                    <p class="text-xs">O seu pedido está vazio.</p>
                 </div>`;
             } else {
                 carrinho.forEach(item => {
@@ -938,24 +1713,24 @@
                     const itemDiv = document.createElement('div');
                     itemDiv.className = "bg-belabolos-cream p-3.5 rounded-2xl border border-belabolos-border/60 space-y-2 relative group";
                     itemDiv.innerHTML = `
-                        <div class="flex items-start justify-between pr-6">
+                        <div class="flex items-start justify-between pr-6 gap-2">
                             <div>
                                 <h4 class="font-bold text-gray-800 text-xs">${item.nome}</h4>
                                 <p class="text-[11px] text-belabolos font-medium">${item.detalhes}</p>
                             </div>
-                            <span class="font-bold text-belabolos text-xs">${subtotal.toLocaleString('pt-MZ')} MZN</span>
+                            <span class="font-bold text-belabolos text-xs whitespace-nowrap">${formatarMT(subtotal)}</span>
                         </div>
-                        
-                        <button onclick="removerItemCarrinho(${item.idCart})" title="Remover item" class="absolute top-3 right-3 text-red-400 hover:text-red-600 p-1 text-xs">
+
+                        <button onclick="removerItemCarrinho(${item.idCart})" title="Remover item" aria-label="Remover item" class="absolute top-3 right-3 text-red-400 hover:text-red-600 p-1 text-xs">
                             <i class="fa-solid fa-trash-can"></i>
                         </button>
 
                         <div class="flex items-center justify-between border-t border-gray-200/50 pt-2">
-                            <span class="text-[10px] text-gray-400">${item.preco.toLocaleString('pt-MZ')} MZN un.</span>
+                            <span class="text-[10px] text-gray-400">${formatarMT(item.preco)} un.</span>
                             <div class="flex items-center border border-gray-200 rounded-xl bg-white overflow-hidden">
-                                <button onclick="alterarQuantidade(${item.idCart}, -1)" class="px-2.5 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">-</button>
+                                <button onclick="alterarQuantidade(${item.idCart}, -1)" aria-label="Menos" class="px-2.5 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">-</button>
                                 <span class="px-2.5 text-xs font-bold text-gray-800">${item.qtd}</span>
-                                <button onclick="alterarQuantidade(${item.idCart}, 1)" class="px-2.5 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">+</button>
+                                <button onclick="alterarQuantidade(${item.idCart}, 1)" aria-label="Mais" class="px-2.5 py-0.5 text-gray-600 hover:bg-gray-100 text-xs font-bold">+</button>
                             </div>
                         </div>
                     `;
@@ -971,7 +1746,10 @@
         function atualizarTotalCarrinho() {
             let subtotal = 0;
             carrinho.forEach(item => subtotal += (item.preco * item.qtd));
-            document.getElementById('total-carrinho').innerText = `${subtotal.toLocaleString('pt-MZ')} MZN`;
+            const sinal = subtotal * CONFIG.sinalPercentual / 100;
+            document.getElementById('total-carrinho').innerText = formatarMT(subtotal);
+            document.getElementById('sinal-carrinho').innerText = formatarMT(sinal);
+            document.getElementById('restante-carrinho').innerText = formatarMT(subtotal - sinal);
         }
 
         function toggleCarrinho(forcarAbertura = false) {
@@ -981,42 +1759,47 @@
             } else {
                 modal.classList.add('hidden');
             }
+            atualizarBloqueioScroll();
         }
 
         function enviarPedidoWhatsApp() {
             if (carrinho.length === 0) {
-                alert("O seu carrinho está vazio.");
+                alert("O seu pedido está vazio.");
                 return;
             }
 
-            const dataEntrega = document.getElementById('dataEntrega').value;
-            const localEntrega = document.getElementById('localEntrega').value.trim();
+            const data = document.getElementById('dataLevantamento').value;
+            const hora = document.getElementById('horaLevantamento').value;
+            const obs = document.getElementById('obsPedido').value.trim();
 
-            if (!dataEntrega || !localEntrega) {
-                alert("Por favor, preencha a data e o local de entrega / levantamento antes de enviar o pedido.");
-                return;
-            }
+            const erro = validarLevantamento(data, hora);
+            if (erro) { alert(erro); return; }
 
-            const telefone = "258850701104";
             let mensagem = "👋 Olá, Bela Bolos! Gostaria de realizar a seguinte encomenda:\n\n";
 
             let subtotal = 0;
             carrinho.forEach(item => {
                 const sub = item.preco * item.qtd;
                 subtotal += sub;
-                mensagem += `• *${item.nome}* (${item.detalhes})\n  *Qtd:* ${item.qtd}x | *Subtotal:* ${sub.toLocaleString('pt-MZ')} MZN\n\n`;
+                mensagem += `• *${item.nome}* (${item.detalhes})\n  *Qtd:* ${item.qtd}x | *Subtotal:* ${formatarMT(sub)}\n\n`;
             });
 
+            const sinal = subtotal * CONFIG.sinalPercentual / 100;
             mensagem += `─────────────\n`;
-            mensagem += `📅 *Data Desejada:* ${dataEntrega}\n`;
-            mensagem += `📍 *Local de Entrega/Levantamento:* ${localEntrega}\n`;
-            mensagem += `💰 *Total Final:* ${subtotal.toLocaleString('pt-MZ')} MZN\n\n`;
-            mensagem += `💳 *Pagamento M-Pesa:* 85 070 1104 (Bela Bolos)\n\n`;
-            mensagem += `Por favor, confirmem a disponibilidade da encomenda. Obrigado!`;
+            mensagem += `📅 *Levantamento:* ${dataParaTexto(data)} às ${hora}\n`;
+            if (obs) mensagem += `📝 *Observações:* ${obs}\n`;
+            mensagem += `💰 *Total Final:* ${formatarMT(subtotal)}\n`;
+            mensagem += `💳 *Sinal (${CONFIG.sinalPercentual}%):* ${formatarMT(sinal)}\n`;
+            mensagem += `🏦 *Pagamento:* M-Pesa ${CONFIG.mpesaNumero} (${CONFIG.mpesaTitular}) ou ${CONFIG.bancoNome}\n\n`;
+            mensagem += `Sei que não há entregas ao domicílio e que a encomenda só fica confirmada após o sinal de ${CONFIG.sinalPercentual}%. `;
+            mensagem += `Por favor, confirmem a disponibilidade. Obrigado!`;
 
-            window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(mensagem)}`, '_blank');
+            window.open(linkWhatsApp(mensagem), '_blank');
         }
 
+        /* ===================================================================
+           18) CALCULADORA DE EVENTOS
+           =================================================================== */
         function calcularEvento(e) {
             e.preventDefault();
             const pessoas = parseInt(document.getElementById('calcPessoas').value);
@@ -1024,36 +1807,41 @@
 
             if (!pessoas || pessoas < 1) return;
 
-            const biscoitoKg = ((pessoas * 40) / 1000).toFixed(1);
-            const docinhosDuzias = Math.ceil((pessoas * 3) / 12);
-            let boloSugerido = "Tamanho Pequeno (Forma 18)";
+            const biscoitoKgNum = Math.max(0.5, Math.ceil((pessoas * 40) / 500) * 0.5);
+            const biscoitoKg = String(biscoitoKgNum).replace('.', ',');
 
-            if (pessoas > 15 && pessoas <= 30) boloSugerido = "Tamanho Médio (Forma 20/22)";
-            else if (pessoas > 30 && pessoas <= 50) boloSugerido = "Bolo de 2 Andares Especial";
-            else if (pessoas > 50) boloSugerido = "Bolo de 3 Andares Luxo";
+            const precosBolo = produtosBelaBolos.find(p => p.id === 1).opcoes;
+            const precoBiscoitoKg = produtosBelaBolos.find(p => p.id === 18).opcoes[0].preco;
+
+            let boloSugerido, precoBolo;
+            if (pessoas <= 15)      { boloSugerido = "Bolo Pequeno";                precoBolo = precosBolo[0].preco; }
+            else if (pessoas <= 30) { boloSugerido = "Bolo Médio";                  precoBolo = precosBolo[1].preco; }
+            else if (pessoas <= 50) { boloSugerido = "Bolo Grande";                 precoBolo = precosBolo[2].preco; }
+            else                    { boloSugerido = "2 Bolos Grandes (ou Bolo Alto sob consulta)"; precoBolo = precosBolo[2].preco * 2; }
+
+            const estimativa = precoBolo + Math.round(biscoitoKgNum * precoBiscoitoKg);
 
             document.getElementById('resBiscoitos').innerText = `${biscoitoKg} KG`;
-            document.getElementById('resDocinhos').innerText = `${docinhosDuzias} dúzias`;
             document.getElementById('resBolo').innerText = boloSugerido;
+            document.getElementById('resEstimativa').innerText = formatarMT(estimativa);
 
-            ultimoCalculoEvento = { pessoas, tipo, biscoitoKg, docinhosDuzias, boloSugerido };
+            ultimoCalculoEvento = { pessoas, tipo, biscoitoKg, boloSugerido, estimativa };
             document.getElementById('resultadoCalculadora').classList.remove('hidden');
         }
 
         function enviarCalculoWhatsApp() {
             if (!ultimoCalculoEvento) return;
-            const telefone = "258850701104";
-            
-            let msg = `👋 Olá, Bela Bolos!\n\nFiz um cálculo no site para o meu evento e gostaria de solicitar um orçamento:\n\n`;
+
+            let msg = `👋 Olá, Bela Bolos!\n\nFiz um cálculo no site para o meu evento e gostaria de pedir um orçamento:\n\n`;
             msg += `👥 *Nº de Convidados:* ${ultimoCalculoEvento.pessoas}\n`;
             msg += `🎉 *Tipo de Evento:* ${ultimoCalculoEvento.tipo}\n\n`;
             msg += `📌 *Estimativa Gerada:*\n`;
             msg += `• *Biscoitos Artesanais:* ${ultimoCalculoEvento.biscoitoKg} KG\n`;
-            msg += `• *Docinhos / Cupcakes:* ${ultimoCalculoEvento.docinhosDuzias} dúzias\n`;
-            msg += `• *Bolo Recomendado:* ${ultimoCalculoEvento.boloSugerido}\n\n`;
-            msg += `Gostaria de confirmar orçamento e disponibilidade!`;
+            msg += `• *Bolo Recomendado:* ${ultimoCalculoEvento.boloSugerido}\n`;
+            msg += `• *Valor estimado:* a partir de ${formatarMT(ultimoCalculoEvento.estimativa)}\n\n`;
+            msg += `Gostaria de confirmar o orçamento e a disponibilidade!`;
 
-            window.open(`https://wa.me/${telefone}?text=${encodeURIComponent(msg)}`, '_blank');
+            window.open(linkWhatsApp(msg), '_blank');
         }
     </script>
 </body>
