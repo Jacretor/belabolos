@@ -461,22 +461,23 @@
                     </a>
                 </div>
 
-                <!-- PAGAMENTOS: M-PESA + BANCO (com botão copiar) -->
+                <!-- PAGAMENTOS: MILLENNIUM BIM + M-PESA (com botão copiar) -->
                 <div class="bg-belabolos-cream p-5 sm:p-6 rounded-3xl border border-belabolos-border shadow-leve text-center space-y-3">
                     <div class="w-11 h-11 sm:w-12 sm:h-12 bg-white rounded-full flex items-center justify-center mx-auto text-red-600 text-base sm:text-lg shadow-leve font-bold">
                         <i class="fa-solid fa-wallet"></i>
                     </div>
                     <h3 class="font-bold text-gray-900 text-sm">Pagamento (Sinal 50%)</h3>
                     <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-leve border border-gray-100">
-                        <p class="text-gray-400 uppercase text-[10px]">M-Pesa</p>
-                        <p class="font-bold text-belabolos text-xs" data-cfg="mpesaNumero"></p>
-                        <button onclick="copiarTexto(CONFIG.mpesaNumero.replace(/\s/g,''), this)" class="text-[10px] text-gray-500 hover:text-belabolos"><i class="fa-regular fa-copy mr-1"></i>Copiar número</button>
-                    </div>
-                    <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-leve border border-gray-100">
                         <p class="text-gray-400 uppercase text-[10px]"><span data-cfg="bancoNome"></span> — Conta nº</p>
                         <p class="font-bold text-belabolos text-xs break-all" data-cfg="bancoConta"></p>
-                        <p class="text-gray-600 text-[10px]" data-cfg="bancoTitulares"></p>
+                        <p class="text-gray-600 text-[10px]">Titulares: <span data-cfg="bancoTitulares"></span></p>
                         <button onclick="copiarTexto(CONFIG.bancoConta, this)" class="text-[10px] text-gray-500 hover:text-belabolos"><i class="fa-regular fa-copy mr-1"></i>Copiar conta</button>
+                    </div>
+                    <div class="bg-white p-2.5 rounded-2xl text-[11px] space-y-0.5 shadow-leve border border-gray-100">
+                        <p class="text-gray-400 uppercase text-[10px]">M-Pesa — Número:</p>
+                        <p class="font-bold text-belabolos text-xs" data-cfg="mpesaNumero"></p>
+                        <p class="text-gray-600 text-[10px]">Titulares: <span data-cfg="mpesaTitular"></span></p>
+                        <button onclick="copiarTexto(CONFIG.mpesaNumero.replace(/\s/g,''), this)" class="text-[10px] text-gray-500 hover:text-belabolos"><i class="fa-regular fa-copy mr-1"></i>Copiar número</button>
                     </div>
                 </div>
 
@@ -629,9 +630,9 @@
             <div class="p-4 sm:p-5 border-t border-gray-100 bg-belabolos-cream space-y-3 overflow-y-auto max-h-[62vh]">
                 <!-- Dados de pagamento -->
                 <div class="bg-white p-3 rounded-2xl border border-belabolos-border text-xs space-y-1">
-                    <span class="block font-bold text-belabolos uppercase tracking-wider">💳 Sinal de 50% — M-Pesa ou Banco:</span>
-                    <p class="text-gray-600 text-[11px]"><strong>M-Pesa:</strong> <span data-cfg="mpesaNumero"></span> (<span data-cfg="mpesaTitular"></span>)</p>
-                    <p class="text-gray-600 text-[11px]"><strong><span data-cfg="bancoNome"></span>:</strong> <span data-cfg="bancoConta"></span> — <span data-cfg="bancoTitulares"></span></p>
+                    <span class="block font-bold text-belabolos uppercase tracking-wider">💳 Sinal de 50% — Millennium bim ou M-Pesa:</span>
+                    <p class="text-gray-600 text-[11px]"><strong><span data-cfg="bancoNome"></span>:</strong> Conta nº <span data-cfg="bancoConta"></span> — Titulares: <span data-cfg="bancoTitulares"></span></p>
+                    <p class="text-gray-600 text-[11px]"><strong>M-Pesa:</strong> Número <span data-cfg="mpesaNumero"></span> — Titulares: <span data-cfg="mpesaTitular"></span></p>
                 </div>
 
                 <!-- Data / hora de levantamento + observações -->
@@ -770,11 +771,11 @@
             telefoneVisivel: "+258 85 070 1104",
 
             // Pagamentos
-            mpesaNumero: "85 070 1104",
-            mpesaTitular: "Bela Bolos",
-            bancoNome: "Standard Bank",
-            bancoConta: "1132127381008",
-            bancoTitulares: "Belquice Mussa e Antonio Mussa",
+            mpesaNumero: "850 701 104",
+            mpesaTitular: "Belquice Mussa",
+            bancoNome: "Millennium bim",
+            bancoConta: "5424435",
+            bancoTitulares: "Belquice Mussa",
 
             // Morada para levantamento (não há entregas)
             morada: "Av. Eduardo Mondlane condomínio 127 em frente ao infantário 1 de Maio, Cidade de Maputo",
@@ -1804,7 +1805,7 @@
             if (obs) mensagem += `📝 *Observações:* ${obs}\n`;
             mensagem += `💰 *Total Final:* ${formatarMT(subtotal)}\n`;
             mensagem += `💳 *Sinal (${CONFIG.sinalPercentual}%):* ${formatarMT(sinal)}\n`;
-            mensagem += `🏦 *Pagamento:* M-Pesa ${CONFIG.mpesaNumero} (${CONFIG.mpesaTitular}) ou ${CONFIG.bancoNome}\n\n`;
+            mensagem += `🏦 *Pagamento:* ${CONFIG.bancoNome} — Conta nº ${CONFIG.bancoConta} (Titulares: ${CONFIG.bancoTitulares}) ou M-Pesa — Número: ${CONFIG.mpesaNumero} (Titulares: ${CONFIG.mpesaTitular})\n\n`;
             mensagem += `Sei que não há entregas ao domicílio e que a encomenda só fica confirmada após o sinal de ${CONFIG.sinalPercentual}%. `;
             mensagem += `Por favor, confirmem a disponibilidade. Obrigado!`;
 
@@ -1860,3 +1861,4 @@
     </script>
 </body>
 </html>
+```[cite: 17]
